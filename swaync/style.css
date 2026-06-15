@@ -1,0 +1,120 @@
+/* ==========================================================================
+   SwayNC - Complete Rofi Match / Zero-Reset Edition
+   ========================================================================== */
+
+/* Force clean structural reset to mimic a floating Rofi window */
+window {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+}
+
+/* This targets the actual floating control window box wrapper */
+.control-center {
+    background: rgba(10, 10, 15, 0.75) !important; /* Matches main window background */
+    border: 1px solid rgba(255, 255, 255, 0.08) !important; /* Crisp subtle border */
+    border-radius: 12px !important;
+    color: #cdd6f4 !important;
+    font-family: "JetBrains Mono", "JetBrains Mono Nerd Font", monospace !important;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5) !important;
+    
+    /* Forces the layout constraints to mirror Rofi sizing */
+    margin: 8px 12px 0px 0px; 
+    padding: 16px !important;
+    width: 380px;
+}
+
+/* Master container for inside layout */
+.control-center-list {
+    background: transparent !important;
+    padding: 2px;
+}
+
+/* ==========================================================================
+   Individual Notification Items (Like Rofi ListView Elements)
+   ========================================================================== */
+.notification {
+    background: rgba(22, 22, 30, 0.8) !important; /* Matches base module capsule background */
+    border: 1px solid rgba(255, 255, 255, 0.03) !important;
+    border-radius: 8px !important;
+    margin: 6px 0px !important;
+    padding: 12px !important;
+    box-shadow: none !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Universal Hover state mimicking active Rofi selections */
+.notification:hover {
+    background: rgba(255, 255, 255, 0.08) !important; /* Universal hover effect */
+    color: #ffffff !important;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Text Content Tweaks */
+.notification-content .summary {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+}
+
+.notification-content .body {
+    color: #cdd6f4 !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+}
+
+/* ==========================================================================
+   Top Header Buttons / Action Toggles
+   ========================================================================== */
+.control-center-title {
+    color: #ffffff !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    padding-bottom: 4px;
+}
+
+/* Headers Buttons like "Clear All" */
+.widget-title button {
+    background: rgba(22, 22, 30, 0.8) !important;
+    border: 1px solid rgba(255, 255, 255, 0.03) !important;
+    border-radius: 6px !important;
+    color: #cdd6f4 !important;
+    padding: 6px 14px !important;
+    font-size: 12px !important;
+}
+
+.widget-title button:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+}
+
+/* DND (Do Not Disturb) Slide Toggle */
+.widget-dnd switch {
+    background: rgba(22, 22, 30, 0.8) !important;
+    border: 1px solid rgba(255, 255, 255, 0.03) !important;
+    border-radius: 8px !important;
+}
+
+.widget-dnd switch slider {
+    background: #313244 !important; /* Active style pill background color */
+    border-radius: 6px !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.widget-dnd switch:checked slider {
+    background: #ffffff !important;
+}
+
+/* Individual list layout buttons */
+.widget-clear button {
+    background: rgba(22, 22, 30, 0.8) !important;
+    border: 1px solid rgba(255, 255, 255, 0.03) !important;
+    border-radius: 6px !important;
+    color: #cdd6f4 !important;
+    padding: 6px 14px !important;
+}
+
+.widget-clear button:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+}
