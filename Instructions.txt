@@ -11,3 +11,18 @@ mount /dev/nvme0n1p6 /mnt
 mkdir /mnt/boot
 mount /dev/nvme0n1p5 /mnt/boot
 /mnt
+
+
+git clone https://github.com/Echilonvibin/minimaLinux.git
+cd ./minimaLinux
+chmod +x ./install.sh
+sudo ./install.sh
+
+sudo pacman -S --needed git base-devel
+git clone https://aur.archlinux.org/yay-bin.git
+cd yay-bin
+makepkg -si
+
+yay -S google-chrome
+yay -S nautilus
+yay -S gnome-disk-utility
