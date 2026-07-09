@@ -13,6 +13,7 @@ mount /dev/nvme0n1p5 /mnt/boot
 /mnt
 
 
+--https://github.com/Echilonvibin/minimaLinux/
 git clone https://github.com/Echilonvibin/minimaLinux.git
 cd ./minimaLinux
 chmod +x ./install.sh
