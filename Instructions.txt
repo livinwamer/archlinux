@@ -23,7 +23,7 @@ makepkg -si
 
 #PACKAGES
 yay -S google-chrome
-sudo pacman -S pavucontrol blueman waybar nautilus rofi satty hyprshot hyprpolkitagent cava fastfetch ttf-jetbrains-mono-nerd gnome-disk-utility waypaper hyprlauncher
+sudo pacman -S pavucontrol blueman waybar nautilus rofi satty hyprshot hyprpolkitagent cava fastfetch ttf-jetbrains-mono-nerd gnome-disk-utility waypaper hyprlauncher ddcutil
 
 
 #Fix_Bangla_Fonts
