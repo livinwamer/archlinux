@@ -26,4 +26,4 @@ makepkg -si
 
 yay -S google-chrome
 yay -S gnome-disk-utility
-sudo pacman -S pavucontrol blueman waybar nautilus rofi satty hyprshot
+sudo pacman -S pavucontrol blueman waybar nautilus rofi satty hyprshot cava fastfetch
