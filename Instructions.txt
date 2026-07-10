@@ -27,4 +27,4 @@ makepkg -si
 yay -S google-chrome
 yay -S nautilus
 yay -S gnome-disk-utility
-sudo pacman -S pavucontrol blueman
+sudo pacman -S pavucontrol blueman waybar nautilus rofi
