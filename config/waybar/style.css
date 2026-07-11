@@ -1,0 +1,119 @@
+/* =============================================================================
+   Global Reset & Defaults
+   ============================================================================= */
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "Inter", "JetBrains Mono Nerd Font", sans-serif;
+    font-size: 11px; /* Reduced from 13px */
+    font-weight: 600;
+    min-height: 0;
+}
+
+/* Main Elegant Glass Bar Container */
+window#waybar {
+    background-color: rgba(15, 15, 22, 0.75);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    color: #cdd6f4;
+}
+
+/* Structural internal spacing */
+#waybar > box {
+    padding: 2px 2px; /* Reduced from 4px 4px */
+}
+
+/* =============================================================================
+   Shared Base Module Styling (Capsules)
+   ============================================================================= */
+#custom-launcher,
+#network,
+#bluetooth,
+#pulseaudio,
+#custom-notification,
+#clock {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 10px; /* Reduced from 12px */
+    color: #bac2de;
+    padding: 0px 10px;  /* Reduced from 14px */
+    margin: 2px 3px;   /* Slightly tighter horizontal margin */
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Universal Hover State for Interactive Modules */
+#custom-launcher:hover,
+#network:hover,
+#bluetooth:hover,
+#pulseaudio:hover,
+#custom-notification:hover,
+#clock:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* =============================================================================
+   Module Customizations
+   ============================================================================= */
+
+/* Launcher specific layout */
+#custom-launcher {
+    font-size: 14px; /* Reduced from 16px */
+    color: #cba6f7;
+    padding: 0px 10px;
+}
+
+/* Scaled icon modules for precise balance */
+#pulseaudio,
+#network,
+#bluetooth,
+#custom-notification {
+    font-size: 12px; /* Reduced from 15px */
+    padding: 0px 8px; /* Reduced from 10px */
+}
+
+/* Clock Layout */
+#clock {
+    font-size: 11px; /* Reduced from 12px */
+    color: #cdd6f4;
+    font-weight: 700;
+}
+
+/* =============================================================================
+   The Dynamic Workspace Pill
+   ============================================================================= */
+#workspaces {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 12px; /* Reduced from 16px */
+    margin: 2px 0px;
+    padding: 2px 4px; /* Reduced from 6px */
+}
+
+#workspaces button {
+    padding: 0px 4px;
+    margin: 0px 1px;
+    color: #585b70;
+    background-color: transparent;
+    font-size: 5px; /* Slightly smaller dots */
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Hovering over inactive dots */
+#workspaces button:hover {
+    color: #a6adc8;
+}
+
+/* Active Pill: Expands dynamically and highlights cleanly */
+#workspaces button.active {
+    color: #b4befe;
+    font-size: 8px; /* Reduced from 10px */
+    padding: 0px 10px; /* Reduced from 12px */
+    background-color: rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+}
+
+/* Urgent Notification styling within workspaces */
+#workspaces button.urgent {
+    color: #f38ba8;
+}
