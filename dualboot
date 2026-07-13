@@ -1,0 +1,25 @@
+sudo nano /boot/loader/entries/windows.conf
+#paste these
+title      Windows Boot Manager
+efi        /EFI/Microsoft/Boot/bootmgfw.efi
+///////////////////////////////////////////
+
+#Mount
+sudo fdisk -l
+sudo mkdir /mnt/win-efi
+sudo mount /dev/nvme0n1 /mnt/win-efi
+#Verify
+ls /mnt/win-efi/EFI/Microsoft/Boot/bootmgfw.efi
+#Copy
+sudo cp -r /mnt/win-efi/EFI/Microsoft /boot/EFI/
+
+#Cleanup
+sudo umount /mnt/win-efi
+sudo rmdir /mnt/win-efi
+sudo nano /boot/loader/loader.conf
+#Paste these
+auto-entries  0
+auto-firmware 0
+
+sudo nano /boot/loader/entries/windows.conf
+//Change the title//
