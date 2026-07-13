@@ -3,113 +3,127 @@
     "logo": {
         "type": "builtin",
         "color": {
-            "1": "white",
-            "2": "cyan"
+            "1": "cyan",
+            "2": "blue"
+        },
+        "padding": {
+            "top": 1,
+            "right": 3
         }
     },
     "display": {
-        "separator": " → ",
+        "separator": " 󰁔 ",
         "color": "cyan"
     },
     "modules": [
         {
             "type": "title",
-            "key": " 👤"
+            "key": "   ",
+            "keyColor": "blue"
         },
         {
             "type": "custom",
-            "format": "┌─────────── \u001b[1mHardware Information\u001b[0m ───────────┐"
+            "format": ""
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[1m\u001b[36m HARDWARE\u001b[0m"
         },
         {
             "type": "host",
-            "key": "  󰌢",
+            "key": "  󰟀 MOBO    ",
             "format": "MSI A520M-A PRO"
         },
         {
             "type": "cpu",
-            "key": "  ",
+            "key": "   CPU     ",
             "format": "AMD Ryzen 5 5600G"
         },
         {
             "type": "gpu",
-            "key": "  󰢮",
+            "key": "  󰘚 GPU     ",
             "format": "Radeon Vega 7"
         },
         {
             "type": "memory",
-            "key": "  ",
+            "key": "  󰑭 RAM     ",
             "format": "PNY XLR8 16GB 3200Mhz"
         },
         {
             "type": "disk",
-            "key": "  󰋊",
+            "key": "  󰋊 DISK    ",
             "format": "XOC G300 512GB",
             "folders": "/"
         },
         {
             "type": "display",
-            "key": "  󰍹",
+            "key": "  󰍹 DISPLAY ",
             "format": "Viewsonic VX2276-SHD 75hz"
         },
         {
-            "type": "poweradapter",
-            "key": "  󰚥"
+            "type": "custom",
+            "format": ""
         },
         {
             "type": "custom",
-            "format": "├─────────── \u001b[1mSoftware Information\u001b[0m ───────────┤"
+            "format": "\u001b[1m\u001b[34m SOFTWARE\u001b[0m"
         },
         {
             "type": "os",
-            "key": "  "
+            "key": "  󰣇 OS      "
         },
         {
             "type": "kernel",
-            "key": "  󰒕",
+            "key": "  󰒔 Kernel  ",
             "format": "{1} {2}"
         },
         {
             "type": "wm",
-            "key": "  󱂬"
+            "key": "  󱂬 WM      "
         },
         {
             "type": "de",
-            "key": "  󰖲"
+            "key": "  󰖲 DE      "
         },
         {
             "type": "shell",
-            "key": "  "
+            "key": "   Shell   "
         },
         {
             "type": "terminal",
-            "key": "  󰆍"
+            "key": "  󰆍 Term    "
         },
         {
             "type": "theme",
-            "key": "  󰏘"
+            "key": "  󰏘 Theme   "
         },
         {
             "type": "packages",
-            "key": "  󰏖"
+            "key": "  󰏖 PKGs    "
         },
         {
             "type": "custom",
-            "format": "├───────────── \u001b[1mUptime / Age\u001b[0m ─────────────────┤"
+            "format": ""
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[1m\u001b[35m STATUS\u001b[0m"
         },
         {
             "type": "command",
-            "key": "  󰔚 OS Age ",
+            "key": "  󰸗 Age     ",
             "keyColor": "magenta",
             "text": "birth_install=$(stat -c %W /); current=$(date +%s); time_progression=$((current - birth_install)); days_difference=$((time_progression / 86400)); echo $days_difference days"
         },
         {
             "type": "uptime",
-            "key": "  󱎫 Uptime ",
+            "key": "  󱎫 Uptime  ",
             "keyColor": "magenta"
         },
         {
             "type": "custom",
-            "format": "└────────────────────────────────────────────┘"
+            "format": ""
         }
+
     ]
 }
