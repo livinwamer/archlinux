@@ -11,10 +11,9 @@
   "timeout-low": 3,
   "timeout-critical": 0,
   "fit-to-screen": true,
-  "widgets": ["title", "volume", "mpris", "notifications"],
+  "widgets": ["title", "mpris", "notifications"],
   "widget-config": {
     "title": { "text": "Notifications", "clear-all-button": true, "button-text": "Clear" },
-    "mpris": { "image-size": 72, "image-radius": 8 },
-    "volume": { "label": "󰕾", "show-per-app": true, "show-percentage": true }
+    "mpris": { "image-size": 72, "image-radius": 8 }
   }
 }
