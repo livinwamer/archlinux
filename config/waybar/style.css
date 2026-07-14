@@ -85,17 +85,18 @@ window#waybar {
 #workspaces {
     background-color: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.04);
-    border-radius: 12px; /* Reduced from 16px */
+    border-radius: 50px; /* High value guarantees a perfect outer capsule */
     margin: 2px 0px;
-    padding: 2px 4px; /* Reduced from 6px */
+    padding: 2px 6px;
 }
 
 #workspaces button {
     padding: 0px 4px;
-    margin: 0px 1px;
+    margin: 0px 2px;
     color: #585b70;
     background-color: transparent;
-    font-size: 5px; /* Slightly smaller dots */
+    border-radius: 50px; /* Keeps individual dots cleanly rounded */
+    font-size: 8px;      /* Raised slightly so Nerd Font symbols don't clip */
     transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
@@ -107,10 +108,10 @@ window#waybar {
 /* Active Pill: Expands dynamically and highlights cleanly */
 #workspaces button.active {
     color: #b4befe;
-    font-size: 8px; /* Reduced from 10px */
-    padding: 0px 10px; /* Reduced from 12px */
+    font-size: 8px;
+    padding: 0px 10px;
     background-color: rgba(255, 255, 255, 0.06);
-    border-radius: 10px;
+    border-radius: 50px; /* Force-overrides global reset for a true pill shape */
 }
 
 /* Urgent Notification styling within workspaces */
