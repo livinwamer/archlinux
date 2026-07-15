@@ -35,7 +35,8 @@
         "tooltip-format": "{controller_alias}\t{controller_address}",
         "tooltip-format-connected": "{device_alias}",
         "tooltip-format-enumerate-connected": "{device_address}\t{device_address}",
-        "on-click": "rofi-bluetooth"
+        "on-click": "rofi-bluetooth",
+        "on-click-right": "blueman-manager"
     },
 
     "pulseaudio": {
@@ -46,6 +47,7 @@
             },
             "tooltip-format": "Volume: {volume}%",
             "on-click": "rofi-mixer",
+            "on-click-right": "pavucontrol",
             "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
             "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
         },
