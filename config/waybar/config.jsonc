@@ -9,7 +9,7 @@
 
     "modules-left": ["custom/launcher"],
     "modules-center": ["hyprland/workspaces"],
-    "modules-right": ["pulseaudio", "bluetooth",  "custom/notification", "clock"],
+    "modules-right": ["group/tray-drawer", "pulseaudio", "bluetooth", "custom/notification", "clock"],
 
     "custom/launcher": {
         "format": "󰣇",
@@ -28,6 +28,30 @@
         }
     },
 
+    "group/tray-drawer": {
+            "orientation": "horizontal",
+            "drawer": {
+                "transition-duration": 300,
+                "children-class": "drawer-child",
+                "transition-left-to-right": false,
+                "click-to-reveal": false // Changed to false for hover activation & auto-hide
+            },
+        "modules": [
+            "custom/tray-icon",
+            "tray"
+        ]
+    },
+
+    "custom/tray-icon": {
+      "format": "",
+      "tooltip": false
+    },
+
+    "tray": {
+        "icon-size": 14,
+        "spacing": 10
+    },
+
     "bluetooth": {
         "format": "󰂯",
         "format-disabled": "󰂲",
@@ -40,17 +64,17 @@
     },
 
     "pulseaudio": {
-            "format": "{icon}",
-            "format-muted": "󰝟",
-            "format-icons": {
-                "default": ["󰕿", "󰖀", "󰕾"]
-            },
-            "tooltip-format": "Volume: {volume}%",
-            "on-click": "rofi-mixer",
-            "on-click-right": "pavucontrol",
-            "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
-            "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+        "format": "{icon}",
+        "format-muted": "󰝟",
+        "format-icons": {
+            "default": ["󰕿", "󰖀", "󰕾"]
         },
+        "tooltip-format": "Volume: {volume}%",
+        "on-click": "rofi-mixer",
+        "on-click-right": "pavucontrol",
+        "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+    },
 
     "custom/notification": {
         "tooltip": false,

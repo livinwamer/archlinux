@@ -5,7 +5,7 @@
     border: none;
     border-radius: 0;
     font-family: "Inter", "JetBrains Mono Nerd Font", sans-serif;
-    font-size: 11px; /* Reduced from 13px */
+    font-size: 11px;
     font-weight: 600;
     min-height: 0;
 }
@@ -19,7 +19,7 @@ window#waybar {
 
 /* Structural internal spacing */
 #waybar > box {
-    padding: 2px 2px; /* Reduced from 4px 4px */
+    padding: 2px 2px;
 }
 
 /* =============================================================================
@@ -30,13 +30,14 @@ window#waybar {
 #bluetooth,
 #pulseaudio,
 #custom-notification,
+#group-tray-drawer,
 #clock {
     background-color: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.04);
-    border-radius: 10px; /* Reduced from 12px */
+    border-radius: 10px;
     color: #bac2de;
-    padding: 0px 10px;  /* Reduced from 14px */
-    margin: 2px 3px;   /* Slightly tighter horizontal margin */
+    padding: 0px 10px;
+    margin: 2px 3px;
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -46,6 +47,7 @@ window#waybar {
 #bluetooth:hover,
 #pulseaudio:hover,
 #custom-notification:hover,
+#group-tray-drawer:hover,
 #clock:hover {
     background-color: rgba(255, 255, 255, 0.08);
     color: #ffffff;
@@ -58,7 +60,7 @@ window#waybar {
 
 /* Launcher specific layout */
 #custom-launcher {
-    font-size: 14px; /* Reduced from 16px */
+    font-size: 14px;
     color: #cba6f7;
     padding: 0px 10px;
 }
@@ -68,15 +70,116 @@ window#waybar {
 #network,
 #bluetooth,
 #custom-notification {
-    font-size: 12px; /* Reduced from 15px */
-    padding: 0px 8px; /* Reduced from 10px */
+    font-size: 12px;
+    padding: 0px 8px;
 }
 
 /* Clock Layout */
 #clock {
-    font-size: 11px; /* Reduced from 12px */
+    font-size: 11px;
     color: #cdd6f4;
     font-weight: 700;
+}
+
+/* Drawer & Tray Formatting */
+/* =============================================================================
+   Global Reset & Defaults
+   ============================================================================= */
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "Inter", "JetBrains Mono Nerd Font", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    min-height: 0;
+}
+
+/* Main Elegant Glass Bar Container */
+window#waybar {
+    background-color: rgba(15, 15, 22, 0.75);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    color: #cdd6f4;
+}
+
+/* Structural internal spacing */
+#waybar > box {
+    padding: 2px 2px;
+}
+
+/* =============================================================================
+   Shared Base Module Styling (Capsules)
+   ============================================================================= */
+/* Explicitly added #custom-tray-icon and #tray into the capsule ring */
+#custom-launcher,
+#network,
+#bluetooth,
+#pulseaudio,
+#custom-notification,
+#custom-tray-icon,
+#tray,
+#clock {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    color: #bac2de;
+    padding: 0px 10px;
+    margin: 2px 3px;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Universal Hover State for Interactive Modules */
+#custom-launcher:hover,
+#network:hover,
+#bluetooth:hover,
+#pulseaudio:hover,
+#custom-notification:hover,
+#custom-tray-icon:hover,
+#tray:hover,
+#clock:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* =============================================================================
+   Module Customizations
+   ============================================================================= */
+
+/* Launcher specific layout */
+#custom-launcher {
+    font-size: 14px;
+    color: #cba6f7;
+    padding: 0px 10px;
+}
+
+/* Scaled icon modules for precise balance */
+#pulseaudio,
+#network,
+#bluetooth,
+#custom-notification,
+#custom-tray-icon {
+    font-size: 12px;
+    padding: 0px 8px;
+}
+
+/* Clock Layout */
+#clock {
+    font-size: 11px;
+    color: #cdd6f4;
+    font-weight: 700;
+}
+
+/* Separate Tray Specific Overrides */
+#tray {
+    padding: 0px 8px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
 }
 
 /* =============================================================================
@@ -85,7 +188,7 @@ window#waybar {
 #workspaces {
     background-color: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.04);
-    border-radius: 50px; /* High value guarantees a perfect outer capsule */
+    border-radius: 50px;
     margin: 2px 0px;
     padding: 2px 6px;
 }
@@ -95,26 +198,60 @@ window#waybar {
     margin: 0px 2px;
     color: #585b70;
     background-color: transparent;
-    border-radius: 50px; /* Keeps individual dots cleanly rounded */
-    font-size: 8px;      /* Raised slightly so Nerd Font symbols don't clip */
+    border-radius: 50px;
+    font-size: 8px;
     transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-/* Hovering over inactive dots */
 #workspaces button:hover {
     color: #a6adc8;
 }
 
-/* Active Pill: Expands dynamically and highlights cleanly */
 #workspaces button.active {
     color: #b4befe;
     font-size: 8px;
     padding: 0px 10px;
     background-color: rgba(255, 255, 255, 0.06);
-    border-radius: 50px; /* Force-overrides global reset for a true pill shape */
+    border-radius: 50px;
 }
 
-/* Urgent Notification styling within workspaces */
+#workspaces button.urgent {
+    color: #f38ba8;
+}
+
+/* =============================================================================
+   The Dynamic Workspace Pill
+   ============================================================================= */
+#workspaces {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 50px;
+    margin: 2px 0px;
+    padding: 2px 6px;
+}
+
+#workspaces button {
+    padding: 0px 4px;
+    margin: 0px 2px;
+    color: #585b70;
+    background-color: transparent;
+    border-radius: 50px;
+    font-size: 8px;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+#workspaces button:hover {
+    color: #a6adc8;
+}
+
+#workspaces button.active {
+    color: #b4befe;
+    font-size: 8px;
+    padding: 0px 10px;
+    background-color: rgba(255, 255, 255, 0.06);
+    border-radius: 50px;
+}
+
 #workspaces button.urgent {
     color: #f38ba8;
 }
