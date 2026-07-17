@@ -22,9 +22,8 @@ makepkg -si
 
 
 #PACKAGES
-yay -S google-chrome
-yay -S rofi-mixer-git
-yay -S rofi-bluetooth-git
+yay -S google-chrome rofi-bluetooth-git rofi-mixer-git --needed
+
 sudo pacman -S  blueman waybar awww nautilus rofi rofi-wayland loupe hyprshot hyprpolkitagent cava fastfetch gnome-disk-utility waypaper ddcutil swaync ttf-jetbrains-mono-nerd --needed
 
 
