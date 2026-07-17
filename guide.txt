@@ -26,6 +26,8 @@ yay -S google-chrome rofi-bluetooth-git rofi-mixer-git --needed
 
 sudo pacman -S  blueman waybar awww nautilus rofi rofi-wayland loupe hyprshot hyprpolkitagent cava fastfetch gnome-disk-utility waypaper ddcutil swaync ttf-jetbrains-mono-nerd --needed
 
+#FISH_TO_BASH
+chsh -s /usr/bin/bash
 
 #DISKS
 nosuid,nodev,nofail,x-gvfs-show,uid=1000,gid=1000,rw,user
