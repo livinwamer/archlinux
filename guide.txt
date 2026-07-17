@@ -25,7 +25,7 @@ makepkg -si
 yay -S google-chrome
 yay -S rofi-mixer-git
 yay -S rofi-bluetooth-git
-sudo pacman -S  blueman waybar nautilus rofi rofi-wayland loupe hyprshot hyprpolkitagent cava fastfetch gnome-disk-utility waypaper ddcutil swaync ttf-jetbrains-mono-nerd --needed
+sudo pacman -S  blueman waybar awww nautilus rofi rofi-wayland loupe hyprshot hyprpolkitagent cava fastfetch gnome-disk-utility waypaper ddcutil swaync ttf-jetbrains-mono-nerd --needed
 
 
 #Fix_Bangla_Fonts
