@@ -30,7 +30,7 @@ sudo pacman -S  blueman waybar awww resources nautilus rofi rofi-wayland loupe h
 chsh -s /usr/bin/bash
 
 #NO_PASS_LOGIN
-sudo nano /etc/sddm.conf.d/autologin.conf
+sudo nano /etc/sddm.conf
 [Autologin]
 User=livinwamer
 Session=hyprland
