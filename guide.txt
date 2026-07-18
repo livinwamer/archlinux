@@ -29,6 +29,12 @@ sudo pacman -S  blueman waybar awww resources nautilus rofi rofi-wayland loupe h
 #FISH_TO_BASH
 chsh -s /usr/bin/bash
 
+#NO_PASS_LOGIN
+sudo nano /etc/sddm.conf.d/autologin.conf
+[Autologin]
+User=livinwamer
+Session=hyprland
+
 #DISKS
 nosuid,nodev,nofail,x-gvfs-show,uid=1000,gid=1000,rw,user
 
