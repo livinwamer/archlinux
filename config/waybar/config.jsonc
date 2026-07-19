@@ -9,7 +9,16 @@
 
     "modules-left": ["custom/launcher"],
     "modules-center": ["hyprland/workspaces"],
-    "modules-right": ["group/tray-drawer", "pulseaudio", "bluetooth", "custom/notification", "clock"],
+    "modules-right": [
+        "cpu",
+        "custom/gpu",
+        "memory",
+        "group/tray-drawer",
+        "pulseaudio",
+        "bluetooth",
+        "custom/notification",
+        "clock"
+    ],
 
     "custom/launcher": {
         "format": "󰣇",
@@ -29,13 +38,13 @@
     },
 
     "group/tray-drawer": {
-            "orientation": "horizontal",
-            "drawer": {
-                "transition-duration": 300,
-                "children-class": "drawer-child",
-                "transition-left-to-right": false,
-                "click-to-reveal": false // Changed to false for hover activation & auto-hide
-            },
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 300,
+            "children-class": "drawer-child",
+            "transition-left-to-right": false,
+            "click-to-reveal": false
+        },
         "modules": [
             "custom/tray-icon",
             "tray"
@@ -43,8 +52,8 @@
     },
 
     "custom/tray-icon": {
-      "format": "",
-      "tooltip": false
+        "format": "",
+        "tooltip": false
     },
 
     "tray": {
@@ -75,6 +84,25 @@
         "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
         "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
     },
+
+    "cpu": {
+        "interval": 2,
+        "format": "CPU {usage}%",
+        "tooltip": true
+    },
+
+    "memory": {
+        "interval": 2,
+        "format": "RAM {percentage}%",
+        "tooltip-format": "RAM: {used:0.1f}G / {total:0.1f}G\nSwap: {swapUsed:0.1f}G / {swapTotal:0.1f}G"
+    },
+
+    "custom/gpu": {
+            "interval": 2,
+            "format": "GPU {}%",
+            "exec": "find /sys/class/drm/card*/device/ -name gpu_busy_percent -exec cat {} \\; 2>/dev/null | head -n 1",
+            "tooltip": false
+        },
 
     "custom/notification": {
         "tooltip": false,
@@ -118,12 +146,4 @@
         }
     },
 
-    "network": {
-        "format-ethernet": "󰈀",
-        "format-disconnected": "󰈂",
-        "format-wifi": "",
-        "tooltip-format-ethernet": "{ifname} via {gwaddr} 󰊗",
-        "tooltip-format": "{ifname} | {ipaddr}/{cidr}",
-        "on-click": "nm-connection-editor"
-    }
 }
