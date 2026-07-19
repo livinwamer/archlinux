@@ -22,9 +22,9 @@ makepkg -si
 
 
 #PACKAGES
-yay -S google-chrome rofi-bluetooth-git rofi-mixer-git --needed
+yay -S google-chrome rofi-bluetooth-git --needed
 
-sudo pacman -S  blueman waybar awww resources nautilus rofi loupe hyprshot hyprpolkitagent cava fastfetch gnome-disk-utility waypaper ddcutil swaync ttf-jetbrains-mono-nerd --needed
+sudo pacman -S  blueman waybar rofi-wayland wireplumber pavucontrol awww resources nautilus rofi loupe hyprshot hyprpolkitagent cava fastfetch gnome-disk-utility waypaper ddcutil swaync ttf-jetbrains-mono-nerd --needed
 
 #FISH_TO_BASH
 chsh -s /usr/bin/bash
