@@ -1,0 +1,131 @@
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+    "type": "builtin",
+    "source": "arch", 
+    "color": {
+        "1": "cyan",
+        "2": "blue"
+    },
+    "padding": {
+        "top": 1,
+        "right": 3
+    }
+
+    },
+    "display": {
+        "separator": " 󰁔 ",
+        "color": "cyan"
+    },
+    "modules": [
+        {
+            "type": "title",
+            "key": "   ",
+            "keyColor": "blue"
+        },
+        {
+            "type": "custom",
+            "format": ""
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[1m\u001b[36m HARDWARE\u001b[0m"
+        },
+        {
+            "type": "host",
+            "key": "  󰟀 MOBO    ",
+            "format": "MSI A520M-A PRO"
+        },
+        {
+            "type": "cpu",
+            "key": "   CPU     ",
+            "format": "AMD Ryzen 5 5600G"
+        },
+        {
+            "type": "gpu",
+            "key": "  󰘚 GPU     ",
+            "format": "Radeon Vega 7"
+        },
+        {
+            "type": "memory",
+            "key": "  󰑭 RAM     ",
+            "format": "PNY XLR8 16GB 3200Mhz"
+        },
+        {
+            "type": "disk",
+            "key": "  󰋊 DISK    ",
+            "format": "XOC G300 512GB",
+            "folders": "/"
+        },
+        {
+            "type": "display",
+            "key": "  󰍹 DISPLAY ",
+            "format": "Viewsonic VX2276-SHD 75hz"
+        },
+        {
+            "type": "custom",
+            "format": ""
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[1m\u001b[34m SOFTWARE\u001b[0m"
+        },
+        {
+            "type": "os",
+            "key": "  󰣇 OS      "
+        },
+        {
+            "type": "kernel",
+            "key": "  󰒔 Kernel  ",
+            "format": "{1} {2}"
+        },
+        {
+            "type": "wm",
+            "key": "  󱂬 WM      "
+        },
+        {
+            "type": "de",
+            "key": "  󰖲 DE      "
+        },
+        {
+            "type": "shell",
+            "key": "   Shell   "
+        },
+        {
+            "type": "terminal",
+            "key": "  󰆍 Term    "
+        },
+        {
+            "type": "theme",
+            "key": "  󰏘 Theme   "
+        },
+        {
+            "type": "packages",
+            "key": "  󰏖 PKGs    "
+        },
+        {
+            "type": "custom",
+            "format": ""
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[1m\u001b[35m STATUS\u001b[0m"
+        },
+        {
+            "type": "command",
+            "key": "  󰸗 Age     ",
+            "keyColor": "magenta",
+            "text": "birth_install=$(stat -c %W /); current=$(date +%s); time_progression=$((current - birth_install)); days_difference=$((time_progression / 86400)); echo $days_difference days"
+        },
+        {
+            "type": "uptime",
+            "key": "  󱎫 Uptime  ",
+            "keyColor": "magenta"
+        },
+        {
+            "type": "custom",
+            "format": ""
+        }
+
+    ]
+}
