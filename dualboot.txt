@@ -1,30 +1,8 @@
-sudo nano /boot/loader/entries/windows.conf
-#PASTE THESE
-title      Windows Boot Manager
-efi        /EFI/Microsoft/Boot/bootmgfw.efi
-
-
-#MOUNT
-sudo fdisk -l
-sudo mkdir /mnt/win-efi
-sudo mount /dev/nvme0n1 /mnt/win-efi
-
-
-#VERIFY
-ls /mnt/win-efi/EFI/Microsoft/Boot/bootmgfw.efi
-#Copy
-sudo cp -r /mnt/win-efi/EFI/Microsoft /boot/EFI/
-
-
-#CLEANUP
-sudo umount /mnt/win-efi
-sudo rmdir /mnt/win-efi
-sudo nano /boot/loader/loader.conf
-
-
-#PASTE THESE
-auto-entries  0
-auto-firmware 0
-
-sudo nano /boot/loader/entries/windows.conf
-//Change the title//
+DUAL BOOT ORDER
+Install Windows 
+Leave some free space for linux /
+After installing resize the efi partition (1024MB)
+Install Linux
+Manual Partition
+Set the remaining space to btrfs / (root)
+Set the efi partition to /boot (boot)
