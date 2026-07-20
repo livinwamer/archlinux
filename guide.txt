@@ -13,6 +13,14 @@ mkdir /mnt/boot
 mount /dev/nvme0n1p5 /mnt/boot
 /mnt
 
+#LAPTOP_WIFI
+iwctl
+device list
+device wlan0 set-property Powered on
+station wlan0 get-networks
+station wlan connect #WIFI NAME
+//Type Password
+
 
 #YAY_AUR
 sudo pacman -S --needed git base-devel
