@@ -22,9 +22,9 @@ makepkg -si
 
 
 #PACKAGES
-yay -S --needed google-chrome rofi-bluetooth-git rofi-mixer-git blueman waybar rofi-wayland wireplumber pavucontrol awww resources nautilus mpv rofi loupe hyprshot hyprpolkitagent cava fastfetch gnome-disk-utility waypaper ddcutil swaync ttf-jetbrains-mono-nerd
+yay -S --needed google-chrome rofi-bluetooth-git nwg-look rofi-mixer-git blueman waybar rofi-wayland wireplumber pavucontrol awww resources nautilus mpv rofi loupe hyprshot hyprpolkitagent cava fastfetch gnome-disk-utility waypaper ddcutil swaync ttf-jetbrains-mono-nerd
 
-echo "google-chrome rofi-bluetooth-git rofi-mixer-git blueman waybar rofi-wayland wireplumber pavucontrol awww resources nautilus mpv rofi loupe hyprshot hyprpolkitagent cava fastfetch gnome-disk-utility waypaper ddcutil swaync ttf-jetbrains-mono-nerd" | xargs -n 1 | xargs -I {} sh -c 'yay -Si {} >/dev/null 2>&1 || yay -Ai {} >/dev/null 2>&1 && echo {}' | xargs yay -S --needed
+echo "google-chrome rofi-bluetooth-git rofi-mixer-git blueman waybar nwg-look rofi-wayland wireplumber pavucontrol awww resources nautilus mpv rofi loupe hyprshot hyprpolkitagent cava fastfetch gnome-disk-utility waypaper ddcutil swaync ttf-jetbrains-mono-nerd" | xargs -n 1 | xargs -I {} sh -c 'yay -Si {} >/dev/null 2>&1 || yay -Ai {} >/dev/null 2>&1 && echo {}' | xargs yay -S --needed
 
 #FISH_TO_BASH
 chsh -s /usr/bin/bash
