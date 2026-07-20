@@ -1,18 +1,3 @@
-#PARTITIONING
-lsblk
-cfdisk /dev/nvme0n1
-1GB EFI SYSTEM
-!GB Linux FileSystem
-
-mkfs.fat -F32 /dev/nvme0n1p5
-mkfs.ext4 /dev/nvme0n1p6
-
-
-mount /dev/nvme0n1p6 /mnt
-mkdir /mnt/boot
-mount /dev/nvme0n1p5 /mnt/boot
-/mnt
-
 #LAPTOP_WIFI
 iwctl
 device list
