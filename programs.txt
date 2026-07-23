@@ -23,7 +23,7 @@ WALLPAPER-      waypaper awww
 INFORMATION-    fastfetch
 FILE MANAGER-   nautilus gnome-disk-utility hyprpolkitagent
 
-yay -S --needed rofi-wayland waybar swaync ddcutil file-roller unzip unrar p7zip network-manager-applet pipewire-audio wireplumber pavucontrol blueman bluez-utils nwg-look catppuccin-gtk-theme-mocha ttf-jetbrains-mono-nerd hyprshot waypaper awww nautilus gnome-disk-utility hyprpolkitagent fastfetch
+yay -S --needed rofi-wayland waybar swaync ddcutil file-roller unzip unrar p7zip network-manager-applet pavucontrol blueman nwg-look catppuccin-gtk-theme-mocha ttf-jetbrains-mono-nerd hyprshot waypaper awww nautilus gnome-disk-utility hyprpolkitagent fastfetch
 
 
 #APPLICATIONS
