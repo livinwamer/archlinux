@@ -1,0 +1,30 @@
+#APPLICATIONS
+
+VIDEO PLAYER-   mpv celluloid
+VIDEO EDITOR-   openshot
+VIDEO RECORDER- obs-studio
+IMAGE VIEWER-   loupe
+IMAGE EDITOR-   photogimp
+DOWNLOADER-     freedownloadmanger qbittorrent
+BROWSER-        google-chrome
+OFFICE-         onlyoffice-bin
+TEXT EDITOR-    zed visual-studio-code-bin
+TERMINAL-       kitty
+TASK MANAGER-   resources
+
+yay -S --needed mpv celluloid openshot obs-studio loupe photogimp freedownloadmanager qbittorrent google-chrome onlyoffice-bin zed visual-studio-code-bin kitty resources
+
+#SYSTEM
+
+LAUNCHER-       rofi-wayland
+TOPBAR-         waybar
+NOTIFICATION-   swaync
+AUDIO-          rofi-mixer-git wireplumber pavucontrol
+BLUETOOTH-      rofi-bluetooth-git blueman
+THEME-          nwg-look catppuccin-gtk-theme-mocha
+FONT-           ttf-jetbrains-mono-nerd
+SCREENSHOT-     hyprshot
+WALLPAPER-      waypaper awww
+FILE MANAGER-   nautilus gnome-disk-utility hyprpolkitagent
+
+yay -S --needed rofi-wayland waybar swaync rofi-mixer-git wireplumber pavucontrol rofi-bluetooth-git blueman nwg-look catppuccin-gtk-theme-mocha ttf-jetbrains-mono-nerd hyprshot waypaper awww nautilus gnome-disk-utility hyprpolkitagent
