@@ -14,7 +14,7 @@ LAUNCHER-       rofi-wayland
 TOPBAR-         waybar
 NOTIFICATION-   swaync
 NETWORK-        network-manager-applet
-AUDIO-          pipewire-audio wireplumber pavucontrol
+AUDIO-          pavucontrol
 BLUETOOTH-      blueman bluez-utils
 THEME-          nwg-look catppuccin-gtk-theme-mocha
 FONT-           ttf-jetbrains-mono-nerd
