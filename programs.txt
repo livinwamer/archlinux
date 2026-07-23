@@ -6,24 +6,8 @@ cd yay-bin
 makepkg -si
 
 
-#APPLICATIONS
-
-VIDEO PLAYER-   mpv celluloid
-VIDEO EDITOR-   openshot
-VIDEO RECORDER- obs-studio
-IMAGE VIEWER-   loupe
-IMAGE EDITOR-   photogimp
-DOWNLOADER-     freedownloadmanger qbittorrent
-BROWSER-        google-chrome
-OFFICE-         onlyoffice-bin
-TEXT EDITOR-    zed visual-studio-code-bin
-TERMINAL-       kitty
-TASK MANAGER-   resources
-
-yay -S --needed mpv celluloid openshot obs-studio loupe photogimp freedownloadmanager qbittorrent google-chrome onlyoffice-bin zed visual-studio-code-bin kitty resources
-
-
 #SYSTEM
+
 BRIGHTNESS-     ddcutil
 LAUNCHER-       rofi-wayland
 TOPBAR-         waybar
@@ -39,3 +23,20 @@ INFORMATION-    fastfetch
 FILE MANAGER-   nautilus gnome-disk-utility hyprpolkitagent
 
 yay -S --needed rofi-wayland waybar swaync ddcutil network-manager-applet pipewire-audio wireplumber pavucontrol rofi-mixer-git blueman bluez-utils rofi-bluetooth-git nwg-look catppuccin-gtk-theme-mocha ttf-jetbrains-mono-nerd hyprshot waypaper awww nautilus gnome-disk-utility hyprpolkitagent fastfetch
+
+
+#APPLICATIONS
+
+VIDEO PLAYER-   mpv celluloid
+VIDEO EDITOR-   openshot
+VIDEO RECORDER- obs-studio
+IMAGE VIEWER-   loupe
+IMAGE EDITOR-   photogimp
+DOWNLOADER-     freedownloadmanger qbittorrent
+BROWSER-        google-chrome
+OFFICE-         onlyoffice-bin
+TEXT EDITOR-    zed visual-studio-code-bin
+TERMINAL-       kitty
+TASK MANAGER-   resources
+
+yay -S --needed mpv celluloid openshot obs-studio loupe photogimp freedownloadmanager qbittorrent google-chrome onlyoffice-bin zed visual-studio-code-bin kitty resources
