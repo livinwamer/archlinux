@@ -22,11 +22,13 @@ TASK MANAGER-   resources
 
 yay -S --needed mpv celluloid openshot obs-studio loupe photogimp freedownloadmanager qbittorrent google-chrome onlyoffice-bin zed visual-studio-code-bin kitty resources
 
+
 #SYSTEM
 
 LAUNCHER-       rofi-wayland
 TOPBAR-         waybar
 NOTIFICATION-   swaync
+NETWORK-        networkmanager network-manager-applet
 AUDIO-          rofi-mixer-git wireplumber pavucontrol pipewire pipewire-alsa pipewire-audio pipewire-jack pipewire-pulse
 BLUETOOTH-      rofi-bluetooth-git blueman bluez bluez-libs bluez-utils
 THEME-          nwg-look catppuccin-gtk-theme-mocha
@@ -35,4 +37,4 @@ SCREENSHOT-     hyprshot
 WALLPAPER-      waypaper awww
 FILE MANAGER-   nautilus gnome-disk-utility hyprpolkitagent
 
-yay -S --needed rofi-wayland waybar swaync rofi-mixer-git wireplumber pavucontrol rofi-bluetooth-git blueman nwg-look catppuccin-gtk-theme-mocha ttf-jetbrains-mono-nerd hyprshot waypaper awww nautilus gnome-disk-utility hyprpolkitagent
+yay -S --needed rofi-wayland waybar swaync networkmanager network-manager-applet rofi-mixer-git wireplumber pavucontrol pipewire pipewire-alsa pipewire-audio pipewire-jack pipewire-pulse rofi-bluetooth-git blueman bluez bluez-libs bluez-utils nwg-look catppuccin-gtk-theme-mocha ttf-jetbrains-mono-nerd hyprshot waypaper awww nautilus gnome-disk-utility hyprpolkitagent
