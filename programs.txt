@@ -15,7 +15,7 @@ TOPBAR-         waybar
 NOTIFICATION-   swaync
 NETWORK-        network-manager-applet
 AUDIO-          pavucontrol
-BLUETOOTH-      blueman bluez-utils
+BLUETOOTH-      blueman
 THEME-          nwg-look catppuccin-gtk-theme-mocha
 FONT-           ttf-jetbrains-mono-nerd
 SCREENSHOT-     hyprshot
