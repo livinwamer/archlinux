@@ -8,7 +8,7 @@ configuration {
     modes: "window,run,ssh,drun";
     show-icons: true;
     sorting-method: "normal";
-    
+
     /* Disables sorting by history/recent use */
     sort: false;
     disable-history: true;
