@@ -1,10 +1,10 @@
 [global]
     ### Layout ###
     origin = top-right
-    offset = (20, 20)
+    offset = (24, 24)
 
-    # Scale width & height to fit content beautifully
-    width = 320
+    # Sleek width & height to fit content beautifully
+    width = 300
     height = (0, 150)
     notification_limit = 4
 
@@ -14,6 +14,8 @@
     progress_bar_frame_width = 0
     progress_bar_min_width = 150
     progress_bar_max_width = 300
+    # Added rounding for a modern look (if your Dunst version supports it)
+    progress_bar_corner_radius = 2
 
     ### Text & Fonts ###
     font = JetBrains Mono 10
@@ -24,13 +26,13 @@
     word_wrap = yes
     ignore_newline = no
     stack_duplicates = true
-    hide_duplicate_count = false
-    show_indicators = yes
+    hide_duplicate_count = true       # Toggled to true for cleaner layout
+    show_indicators = no               # Toggled to no to remove layout clutter
 
     ### Icons ###
     icon_position = left
     min_icon_size = 32
-    max_icon_size = 64
+    max_icon_size = 48                 # Reduced from 64 to keep it low-profile
     icon_path = /usr/share/icons/Papirus-Dark/16x16/status/:/usr/share/icons/Papirus-Dark/16x16/devices/:/usr/share/icons/Papirus-Dark/16x16/apps/
 
     ### History ###
@@ -38,16 +40,17 @@
     history_length = 20
 
     ### Styling & Borders ###
-    # Padding inside the notification
-    padding = 12
-    horizontal_padding = 12
-    text_icon_padding = 10
+    # Increased padding to let the text breathe
+    padding = 16
+    horizontal_padding = 16
+    text_icon_padding = 14
 
-    # Frame/Border configuration
-    frame_width = 2
+    # Border configuration: Hairline thin for minimalism
+    frame_width = 1                    # Reduced from 2 for a sharper edge
     gap_size = 8
     sort = yes
     idle_threshold = 120
+    corner_radius = 8                  # Added subtle rounding for a modern feel
 
     ### Mouse Actions ###
     mouse_left_click = close_current
@@ -57,17 +60,17 @@
 [urgency_low]
     background = "#1E1E2E"
     foreground = "#CDD6F4"
-    frame_color = "#89B4FA"
+    frame_color = "#313244"            # Muted border for low urgency
     timeout = 3
 
 [urgency_normal]
     background = "#1E1E2E"
     foreground = "#CDD6F4"
-    frame_color = "#CBA6F7"
+    frame_color = "#45475A"            # Subtle dark border for normal urgency
     timeout = 5
 
 [urgency_critical]
     background = "#1E1E2E"
     foreground = "#CDD6F4"
-    frame_color = "#F38BA8"
+    frame_color = "#F38BA8"            # Bright pink/red pop only when it actually matters
     timeout = 10
