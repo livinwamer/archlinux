@@ -7,11 +7,11 @@ configuration {
     matching: "regex";
     modes: "window,run,ssh,drun";
     show-icons: true;
-    sorting-method: "normal";
 
-    /* Disables sorting by history/recent use */
-    sort: false;
-    disable-history: true;
+    /* Enabled sorting and history to put recent apps on top */
+    sort: true;
+    sorting-method: "normal";
+    disable-history: false;
 }
 
 @theme "tokyo"
