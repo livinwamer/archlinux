@@ -26,6 +26,7 @@ window#waybar {
 #cpu,
 #memory,
 #custom-gpu,
+#battery,
 #clock {
     background-color: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.04);
@@ -45,6 +46,7 @@ window#waybar {
 #cpu:hover,
 #memory:hover,
 #custom-gpu:hover,
+#battery:hover,
 #clock:hover {
     background-color: rgba(255, 255, 255, 0.08);
     color: #ffffff;
@@ -67,12 +69,27 @@ window#waybar {
     padding: 0px 8px;
 }
 
-/* System Info Modules (CPU, RAM, GPU) */
+/* System Info Modules (CPU, RAM, GPU, Battery) */
 #cpu,
 #memory,
-#custom-gpu {
+#custom-gpu,
+#battery {
     font-size: 11px;
     color: #e2e8f0;
+}
+
+/* Specific styling for low battery warning states */
+#battery.warning {
+    color: #fab387;
+}
+
+#battery.critical:not(.charging) {
+    color: #f38ba8;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
 }
 
 /* Clock Specifics */
