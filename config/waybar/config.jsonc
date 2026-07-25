@@ -10,9 +10,9 @@
     "modules-left": ["custom/launcher"],
     "modules-center": ["hyprland/workspaces"],
     "modules-right": [
-        "cpu",
-        "custom/gpu",
-        "memory",
+//        "cpu",
+//        "custom/gpu",
+//        "memory",
         "group/tray-drawer",
         "pulseaudio",
         "bluetooth",
@@ -69,7 +69,7 @@
         "tooltip-format-connected": "{device_alias}",
         "tooltip-format-enumerate-connected": "{device_address}\t{device_address}",
         "on-click": "blueman-manager",
-        "on-click-right": "pkill blueman-manager"
+        "on-click-right": "pkill blueman-manage"
     },
 
     "pulseaudio": {
