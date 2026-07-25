@@ -6,3 +6,12 @@ Install Linux
 Manual Partition
 Set the remaining space to btrfs / (root)
 Set the efi partition to /boot (boot)
+
+
+sudo nano /boot/loader/loader.conf
+
+timeout 3
+default @saved
+console-mode max
+editor no
+auto-firmware no
