@@ -1,0 +1,63 @@
+sudo pacman -S noise-suppression-for-voice
+mkdir -p ~/.config/pipewire/
+nano ~/.config/pipewire/input-filter-chain.conf
+
+# Noise canceling source using RNNoise
+context.properties = { log.level = 0 }
+
+context.spa-libs = {
+    audio.convert.* = audioconvert/libspa-audioconvert
+    support.*       = support/libspa-support
+}
+
+context.modules = [
+    { name = libpipewire-module-rtkit
+      flags = [ ifexists nofail ]
+    }
+    { name = libpipewire-module-protocol-native }
+    { name = libpipewire-module-client-node }
+    { name = libpipewire-module-adapter }
+    { name = libpipewire-module-filter-chain
+      args = {
+        node.name        = "rnnoise_source"
+        node.description = "Noise Canceling Microphone"
+        media.name       = "Noise Canceling Microphone"
+        filter.graph = {
+            nodes = [
+                {
+                    type   = ladspa
+                    name   = rnnoise
+                    plugin = /usr/lib/ladspa/librnnoise_ladspa.so
+                    label  = noise_suppressor_stereo
+                    # Control VAD Threshold (0-100%). Lower values let more voice through.
+                    control = { "VAD Threshold (%)" 50.0 }
+                }
+            ]
+        }
+        capture.props = {
+            node.passive = true
+        }
+        playback.props = {
+            media.class = Audio/Source
+        }
+      }
+    }
+]
+
+mkdir -p ~/.config/systemd/user/
+nano ~/.config/systemd/user/pipewire-rnnoise.service
+
+[Unit]
+Description=PipeWire RNNoise Noise Canceling Source
+After=pipewire.service
+BindsTo=pipewire.service
+
+[Service]
+ExecStart=/usr/bin/pipewire -c %h/.config/pipewire/input-filter-chain.conf
+Type=simple
+Restart=on-failure
+
+[Install]
+WantedBy=pipewire.service
+systemctl --user daemon-reload
+systemctl --user enable --now pipewire-rnnoise.service
