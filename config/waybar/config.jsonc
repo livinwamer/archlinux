@@ -69,7 +69,7 @@
         "tooltip-format-connected": "{device_alias}",
         "tooltip-format-enumerate-connected": "{device_address}\t{device_address}",
         "on-click": "blueman-manager",
-        "on-click-right": "blueman-manager"
+        "on-click-right": "pkill blueman-manager"
     },
 
     "pulseaudio": {
@@ -80,7 +80,7 @@
             },
             "tooltip-format": "Volume: {volume}%",
             "on-click": "pavucontrol",
-            "on-click-right": "pavucontrol",
+            "on-click-right": "pkill pavucontrol",
             "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
             "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
     },
