@@ -9,7 +9,7 @@
 
 window#waybar {
     background-color: rgba(15, 15, 22, 0.75);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    border: none;
     color: #cdd6f4;
 }
 
@@ -17,7 +17,6 @@ window#waybar {
     padding: 2px 2px;
 }
 
-/* Base style for modules */
 #custom-launcher,
 #bluetooth,
 #pulseaudio,
@@ -29,7 +28,7 @@ window#waybar {
 #battery,
 #clock {
     background-color: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.04);
+    border: none;
     border-radius: 10px;
     color: #bac2de;
     padding: 0px 10px;
@@ -37,7 +36,6 @@ window#waybar {
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Hover effects */
 #custom-launcher:hover,
 #taskbar:hover,
 #bluetooth:hover,
@@ -51,28 +49,25 @@ window#waybar {
 #clock:hover {
     background-color: rgba(255, 255, 255, 0.08);
     color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: none;
 }
 
-/* Launcher Specifics */
 #custom-launcher {
     font-size: 14px;
     color: #cba6f7;
     padding: 0px 10px;
 }
 
-/* Taskbar Specifics - Instant appearance and disappearance */
 #taskbar {
     background-color: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.04);
+    border: none;
     border-radius: 10px;
     color: #bac2de;
     padding: 0px 4px;
     margin: 2px 3px;
-    transition: none; /* Disables animations on container */
+    transition: none;
 }
 
-/* Hide taskbar pill when no apps are running */
 #taskbar.empty {
     padding: 0;
     margin: 0;
@@ -84,16 +79,33 @@ window#waybar {
 #taskbar button {
     padding: 0px 4px;
     margin: 0px 2px;
+    border: none;
     border-radius: 6px;
     background-color: transparent;
-    transition: none; /* Disables animations on buttons when appearing/disappearing */
+    transition: none;
+}
+
+#taskbar button.google-chrome ~ button.google-chrome,
+#taskbar button.chrome ~ button.chrome,
+#taskbar button.firefox ~ button.firefox,
+#taskbar button.kitty ~ button.kitty,
+#taskbar button.foot ~ button.foot,
+#taskbar button.code ~ button.code,
+#taskbar button.ghostty ~ button.ghostty {
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    -gtk-icon-transform: scale(0);
 }
 
 #taskbar button:hover {
     background-color: rgba(255, 255, 255, 0.08);
+    border: none;
 }
 
-/* Icon-Only Modules */
 #pulseaudio,
 #bluetooth,
 #custom-tray-icon,
@@ -102,7 +114,6 @@ window#waybar {
     padding: 0px 8px;
 }
 
-/* System Info Modules (CPU, RAM, GPU, Battery) */
 #cpu,
 #memory,
 #custom-gpu,
@@ -111,7 +122,6 @@ window#waybar {
     color: #e2e8f0;
 }
 
-/* Specific styling for low battery warning states */
 #battery.warning {
     color: #fab387;
 }
@@ -125,14 +135,12 @@ window#waybar {
     animation-direction: alternate;
 }
 
-/* Clock Specifics */
 #clock {
     font-size: 11px;
     color: #cdd6f4;
     font-weight: 700;
 }
 
-/* Tray Behaviors */
 #tray > .passive {
     -gtk-icon-effect: dim;
 }

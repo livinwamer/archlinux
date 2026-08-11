@@ -10,9 +10,9 @@
     "modules-left": ["custom/launcher", "wlr/taskbar"],
     "modules-center": [],
     "modules-right": [
-//        "cpu",
-//        "custom/gpu",
-//        "memory",
+        //"cpu",
+        //"custom/gpu",
+        //"memory",
         "group/tray-drawer",
         "pulseaudio",
         "bluetooth",
@@ -72,16 +72,16 @@
     },
 
     "pulseaudio": {
-            "format": "{icon}",
-            "format-muted": "󰟎",
-            "format-icons": {
-                "default": "󰋋"
-            },
-            "tooltip-format": "Volume: {volume}%",
-            "on-click": "pavucontrol",
-            "on-click-right": "pkill pavucontrol",
-            "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
-            "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+        "format": "{icon}",
+        "format-muted": "󰟎",
+        "format-icons": {
+            "default": "󰋋"
+        },
+        "tooltip-format": "Volume: {volume}%",
+        "on-click": "pavucontrol",
+        "on-click-right": "pkill pavucontrol",
+        "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
     },
 
     "cpu": {
