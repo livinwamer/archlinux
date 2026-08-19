@@ -29,11 +29,11 @@ ShellRoot {
         property var onScrollDown: null
 
         implicitHeight: 26
-        implicitWidth: loader.item ? Math.max(26, loader.item.implicitWidth + 8) : 26
+        implicitWidth: loader.item ? Math.max(26, loader.item.implicitWidth + 2) : 26
         radius: 13
         color: mouse.containsMouse ? "#222222" : "#0a0a0a"
 
-        Behavior on color { ColorAnimation { duration: 150 } }
+        Behavior on color { ColorAnimation { duration: 100 } }
 
         Loader {
             id: loader
@@ -112,7 +112,6 @@ ShellRoot {
                         radius: 4
                         color: itemMouse.containsMouse ? "#1a1a1e" : "transparent"
 
-                        // Active status underline indicator
                         Rectangle {
                             anchors.bottom: parent.bottom
                             anchors.horizontalCenter: parent.horizontalCenter
@@ -122,7 +121,7 @@ ShellRoot {
                             radius: 1
                             color: "#ffffff"
 
-                            Behavior on width { NumberAnimation { duration: 150; easing.type: Easing.OutQuad } }
+                            Behavior on width { NumberAnimation { duration: 100; easing.type: Easing.OutQuad } }
                         }
 
                         Text {
@@ -134,7 +133,7 @@ ShellRoot {
                             font.weight: wsPill.isActive ? Font.Medium : Font.Normal
                             font.family: "Inter"
 
-                            Behavior on color { ColorAnimation { duration: 120 } }
+                            Behavior on color { ColorAnimation { duration: 100 } }
                         }
 
                         MouseArea {
@@ -156,10 +155,9 @@ ShellRoot {
 
             // ================= LEFT MODULES =================
             RowLayout {
-                spacing: 3
+                spacing: 1
                 Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
 
-                // App Launcher
                 ModuleItem {
                     onClick: () => exec("rofi -show drun")
                     content: Item {
@@ -181,26 +179,61 @@ ShellRoot {
 
             // ================= RIGHT MODULES =================
             RowLayout {
-                spacing: 3
+                spacing: 1
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
 
                 // SYSTEM TRAY DRAWER
-                ModuleItem {
+                Rectangle {
                     id: trayModule
                     property bool open: false
-                    onClick: () => trayModule.open = !trayModule.open
 
-                    content: RowLayout {
+                    implicitHeight: 26
+                    implicitWidth: trayContentRow.implicitWidth + 8
+                    radius: 13
+                    clip: true
+                    color: trayHoverArea.containsMouse ? "#222222" : "#0a0a0a"
+
+                    Behavior on color { ColorAnimation { duration: 100 } }
+                    Behavior on implicitWidth { NumberAnimation { duration: 140; easing.type: Easing.OutExpo } }
+
+                    MouseArea {
+                        id: trayHoverArea
+                        anchors.fill: parent
+                        hoverEnabled: true
+
+                        onEntered: {
+                            closeTimer.stop()
+                            trayModule.open = true
+                        }
+                        onExited: closeTimer.restart()
+                    }
+
+                    Timer {
+                        id: closeTimer
+                        interval: 150
+                        repeat: false
+                        onTriggered: trayModule.open = false
+                    }
+
+                    RowLayout {
+                        id: trayContentRow
+                        anchors.centerIn: parent
                         spacing: 4
-                        Layout.alignment: Qt.AlignVCenter
 
-                        // Expanding Container
                         RowLayout {
                             id: trayContainer
-                            visible: trayModule.open
                             spacing: 2
 
+                            implicitWidth: trayModule.open ? trayRepeater.count * 20 : 0
+                            opacity: trayModule.open ? 1 : 0
+                            scale: trayModule.open ? 1 : 0.8
+
+                            Behavior on implicitWidth { NumberAnimation { duration: 140; easing.type: Easing.OutExpo } }
+                            Behavior on opacity { NumberAnimation { duration: 100 } }
+                            Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutBack } }
+
                             Repeater {
+                                id: trayRepeater
                                 model: SystemTray.items
 
                                 Item {
@@ -227,7 +260,6 @@ ShellRoot {
                             }
                         }
 
-                        // Toggle Button
                         Item {
                             implicitWidth: trayModule.open ? 18 : 26
                             implicitHeight: 26
@@ -281,6 +313,9 @@ ShellRoot {
                     }
                 }
 
+                // Dedicated Gap Spacer between Bluetooth and Clock
+                Item { implicitWidth: 6 }
+
                 // Clock Module
                 ModuleItem {
                     id: clockModule
@@ -300,10 +335,7 @@ ShellRoot {
                             font.family: "Inter"
 
                             function updateDisplay() {
-                                let fmt = clockHover.containsMouse
-                                    ? "MMM d"
-                                    : (clockModule.showDate ? "MMM d, dddd" : "hh:mm AP")
-
+                                let fmt = clockModule.showDate ? "MMM d, dddd" : "hh:mm AP"
                                 clockText.text = Qt.formatDateTime(new Date(), fmt)
                             }
 
@@ -319,13 +351,6 @@ ShellRoot {
                                 triggeredOnStart: true
                                 onTriggered: clockText.updateDisplay()
                             }
-                        }
-
-                        MouseArea {
-                            id: clockHover
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            onContainsMouseChanged: clockText.updateDisplay()
                         }
                     }
                 }
