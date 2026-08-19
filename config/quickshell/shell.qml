@@ -8,6 +8,8 @@ import Quickshell.Widgets
 import Quickshell.Io
 
 ShellRoot {
+    id: root
+
     function exec(cmd) {
         Qt.createQmlObject(`
             import Quickshell.Io
@@ -21,16 +23,16 @@ ShellRoot {
 
     // --- MID-SIZED SYMMETRICAL MODULE CONTAINER ---
     component ModuleItem : Rectangle {
-        id: root
+        id: moduleRoot
         default property alias content: loader.sourceComponent
         property var onClick: null
         property var onRightClick: null
         property var onScrollUp: null
         property var onScrollDown: null
 
-        implicitHeight: 26
-        implicitWidth: loader.item ? Math.max(26, loader.item.implicitWidth + 2) : 26
-        radius: 13
+        implicitHeight: 22
+        implicitWidth: loader.item ? Math.max(22, Math.round(loader.item.implicitWidth) + 4) : 22
+        radius: 11
         color: mouse.containsMouse ? "#222222" : "#0a0a0a"
 
         Behavior on color { ColorAnimation { duration: 100 } }
@@ -47,13 +49,13 @@ ShellRoot {
             acceptedButtons: Qt.LeftButton | Qt.RightButton
 
             onClicked: (mouseEvent) => {
-                if (mouseEvent.button === Qt.LeftButton && root.onClick) root.onClick()
-                if (mouseEvent.button === Qt.RightButton && root.onRightClick) root.onRightClick()
+                if (mouseEvent.button === Qt.LeftButton && moduleRoot.onClick) moduleRoot.onClick()
+                if (mouseEvent.button === Qt.RightButton && moduleRoot.onRightClick) moduleRoot.onRightClick()
             }
 
             onWheel: (wheel) => {
-                if (wheel.angleDelta.y > 0 && root.onScrollUp) root.onScrollUp()
-                if (wheel.angleDelta.y < 0 && root.onScrollDown) root.onScrollDown()
+                if (wheel.angleDelta.y > 0 && moduleRoot.onScrollUp) moduleRoot.onScrollUp()
+                if (wheel.angleDelta.y < 0 && moduleRoot.onScrollDown) moduleRoot.onScrollDown()
             }
         }
     }
@@ -66,15 +68,15 @@ ShellRoot {
             left: true
             right: true
         }
-        height: 30
+        height: 26
         color: "#000000"
 
-        // ================= MINIMALIST NON-DISTRACTING WORKSPACES =================
+        // ================= WORKSPACES (CENTERED) =================
         Rectangle {
             anchors.centerIn: parent
-            height: 22
-            implicitWidth: wsRow.implicitWidth + 8
-            radius: 11
+            height: 20
+            implicitWidth: Math.round(wsRow.implicitWidth) + 8
+            radius: 10
             color: "#0a0a0c"
             z: 10
 
@@ -107,16 +109,16 @@ ShellRoot {
                         id: wsPill
                         property bool isActive: Hyprland.focusedWorkspace?.id === modelData.id
 
-                        width: 20
-                        height: 18
+                        width: 18
+                        height: 16
                         radius: 4
                         color: itemMouse.containsMouse ? "#1a1a1e" : "transparent"
 
                         Rectangle {
                             anchors.bottom: parent.bottom
                             anchors.horizontalCenter: parent.horizontalCenter
-                            anchors.bottomMargin: 2
-                            width: wsPill.isActive ? 12 : 0
+                            anchors.bottomMargin: 1
+                            width: wsPill.isActive ? 11 : 0
                             height: 2
                             radius: 1
                             color: "#ffffff"
@@ -147,22 +149,23 @@ ShellRoot {
             }
         }
 
+        // ================= BAR CONTENTS =================
         RowLayout {
             anchors.fill: parent
             anchors.leftMargin: 4
             anchors.rightMargin: 4
             spacing: 0
 
-            // ================= LEFT MODULES =================
+            // LEFT MODULES
             RowLayout {
                 spacing: 1
                 Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
 
                 ModuleItem {
-                    onClick: () => exec("rofi -show drun")
+                    onClick: () => root.exec("rofi -show drun")
                     content: Item {
-                        implicitWidth: 26
-                        implicitHeight: 26
+                        implicitWidth: 22
+                        implicitHeight: 22
                         Text {
                             anchors.centerIn: parent
                             text: "󰣇"
@@ -177,19 +180,19 @@ ShellRoot {
             // Spacer
             Item { Layout.fillWidth: true }
 
-            // ================= RIGHT MODULES =================
+            // RIGHT MODULES
             RowLayout {
                 spacing: 1
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
 
-                // SYSTEM TRAY DRAWER
+                // System Tray Drawer
                 Rectangle {
                     id: trayModule
                     property bool open: false
 
-                    implicitHeight: 26
-                    implicitWidth: trayContentRow.implicitWidth + 8
-                    radius: 13
+                    implicitHeight: 22
+                    implicitWidth: Math.round(trayContentRow.implicitWidth) + 8
+                    radius: 11
                     clip: true
                     color: trayHoverArea.containsMouse ? "#222222" : "#0a0a0a"
 
@@ -224,7 +227,7 @@ ShellRoot {
                             id: trayContainer
                             spacing: 2
 
-                            implicitWidth: trayModule.open ? trayRepeater.count * 20 : 0
+                            implicitWidth: trayModule.open ? trayRepeater.count * 18 : 0
                             opacity: trayModule.open ? 1 : 0
                             scale: trayModule.open ? 1 : 0.8
 
@@ -237,14 +240,14 @@ ShellRoot {
                                 model: SystemTray.items
 
                                 Item {
-                                    implicitWidth: 18
-                                    implicitHeight: 18
+                                    implicitWidth: 16
+                                    implicitHeight: 16
                                     Layout.alignment: Qt.AlignVCenter
 
                                     IconImage {
                                         anchors.centerIn: parent
-                                        width: 14
-                                        height: 14
+                                        width: 13
+                                        height: 13
                                         source: modelData.icon ?? ""
                                     }
 
@@ -261,14 +264,14 @@ ShellRoot {
                         }
 
                         Item {
-                            implicitWidth: trayModule.open ? 18 : 26
-                            implicitHeight: 26
+                            implicitWidth: trayModule.open ? 16 : 22
+                            implicitHeight: 22
 
                             Text {
                                 anchors.centerIn: parent
                                 text: trayModule.open ? "󰅁" : "󰅀"
                                 color: "#ffffff"
-                                font.pixelSize: 12
+                                font.pixelSize: 11
                                 font.family: "JetBrains Mono Nerd Font"
                             }
                         }
@@ -277,14 +280,14 @@ ShellRoot {
 
                 // Audio Module
                 ModuleItem {
-                    onClick: () => exec("pavucontrol")
-                    onRightClick: () => exec("pkill pavucontrol")
-                    onScrollUp: () => exec("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+")
-                    onScrollDown: () => exec("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-")
+                    onClick: () => root.exec("pavucontrol")
+                    onRightClick: () => root.exec("pkill pavucontrol")
+                    onScrollUp: () => root.exec("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+")
+                    onScrollDown: () => root.exec("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-")
 
                     content: Item {
-                        implicitWidth: 26
-                        implicitHeight: 26
+                        implicitWidth: 22
+                        implicitHeight: 22
                         Text {
                             anchors.centerIn: parent
                             text: Pipewire.defaultAudioSink?.audio?.muted ? "󰟎" : "󰋋"
@@ -297,12 +300,12 @@ ShellRoot {
 
                 // Bluetooth Module
                 ModuleItem {
-                    onClick: () => exec("blueman-manager")
-                    onRightClick: () => exec("pkill blueman-manager")
+                    onClick: () => root.exec("blueman-manager")
+                    onRightClick: () => root.exec("pkill blueman-manager")
 
                     content: Item {
-                        implicitWidth: 26
-                        implicitHeight: 26
+                        implicitWidth: 22
+                        implicitHeight: 22
                         Text {
                             anchors.centerIn: parent
                             text: "󰂯"
@@ -313,8 +316,8 @@ ShellRoot {
                     }
                 }
 
-                // Dedicated Gap Spacer between Bluetooth and Clock
-                Item { implicitWidth: 6 }
+                // Spacer between Bluetooth & Clock
+                Item { implicitWidth: 5 }
 
                 // Clock Module
                 ModuleItem {
@@ -323,8 +326,8 @@ ShellRoot {
                     onClick: () => clockModule.showDate = !clockModule.showDate
 
                     content: Item {
-                        implicitWidth: clockText.implicitWidth
-                        implicitHeight: 26
+                        implicitWidth: Math.round(clockText.implicitWidth) + 4
+                        implicitHeight: 22
 
                         Text {
                             id: clockText
