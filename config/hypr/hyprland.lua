@@ -228,10 +228,17 @@ hl.animation({
 -- ============================================================
 
 hl.on("hyprland.start", function()
+    -- Update environment variables for systemd/dbus
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-    hl.exec_cmd("xdg-desktop-portal-hyprland")
+
+    -- Restart portals in correct sequence to prevent black screen in OBS
+    hl.exec_cmd("systemctl --user stop xdg-desktop-portal xdg-desktop-portal-hyprland")
+    hl.exec_cmd("systemctl --user start xdg-desktop-portal-hyprland")
+    hl.exec_cmd("systemctl --user start xdg-desktop-portal")
+
+    -- Your existing autostart apps
     hl.exec_cmd("systemctl --user enable --now hyprpolkitagent.service")
-    hl.exec_cmd("waybar")
+    hl.exec_cmd("quickshell")
     hl.exec_cmd("waypaper --restore")
     hl.exec_cmd("dunst")
 end)
@@ -290,8 +297,7 @@ hl.bind("SUPER + W", hl.dsp.exec_cmd("google-chrome-stable"))
 hl.bind("SUPER + Q", hl.dsp.window.close())
 hl.bind("SUPER + E", hl.dsp.exec_cmd(fileManager))
 hl.bind("SUPER + R", hl.dsp.exec_cmd(menu))
-hl.bind("SUPER + T", hl.dsp.exec_cmd("killall -SIGUSR1 waybar"))
-
+hl.bind("SUPER + T", hl.dsp.exec_cmd("pkill -x quickshell || quickshell"))
 hl.bind("SUPER + M", hl.dsp.exec_cmd(
     "command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch exit"
 ))
