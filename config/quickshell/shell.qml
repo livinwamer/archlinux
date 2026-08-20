@@ -1,12 +1,9 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.Hyprland
-import Quickshell.Wayland
 import Quickshell.Services.SystemTray
 import Quickshell.Services.Pipewire
 import Quickshell.Widgets
-import Quickshell.Io
 
 ShellRoot {
     id: root
