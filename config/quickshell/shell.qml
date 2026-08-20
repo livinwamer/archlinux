@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Hyprland
+import Quickshell.Wayland
 import Quickshell.Services.SystemTray
 import Quickshell.Services.Pipewire
 import Quickshell.Widgets
@@ -71,84 +72,6 @@ ShellRoot {
         height: 26
         color: "#000000"
 
-        // ================= WORKSPACES (CENTERED) =================
-        Rectangle {
-            anchors.centerIn: parent
-            height: 20
-            implicitWidth: Math.round(wsRow.implicitWidth) + 8
-            radius: 10
-            color: "#0a0a0c"
-            z: 10
-
-            MouseArea {
-                anchors.fill: parent
-                onWheel: (wheel) => {
-                    if (wheel.angleDelta.y > 0) Hyprland.dispatch("workspace e-1")
-                    else if (wheel.angleDelta.y < 0) Hyprland.dispatch("workspace e+1")
-                }
-            }
-
-            Row {
-                id: wsRow
-                anchors.centerIn: parent
-                spacing: 2
-
-                Repeater {
-                    model: {
-                        let list = []
-                        if (Hyprland.workspaces && Hyprland.workspaces.values) {
-                            let values = Hyprland.workspaces.values
-                            for (let i = 0; i < values.length; i++) {
-                                list.push(values[i])
-                            }
-                        }
-                        return list.sort((a, b) => a.id - b.id)
-                    }
-
-                    Rectangle {
-                        id: wsPill
-                        property bool isActive: Hyprland.focusedWorkspace?.id === modelData.id
-
-                        width: 18
-                        height: 16
-                        radius: 4
-                        color: itemMouse.containsMouse ? "#1a1a1e" : "transparent"
-
-                        Rectangle {
-                            anchors.bottom: parent.bottom
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            anchors.bottomMargin: 1
-                            width: wsPill.isActive ? 11 : 0
-                            height: 2
-                            radius: 1
-                            color: "#ffffff"
-
-                            Behavior on width { NumberAnimation { duration: 100; easing.type: Easing.OutQuad } }
-                        }
-
-                        Text {
-                            anchors.centerIn: parent
-                            anchors.verticalCenterOffset: wsPill.isActive ? -1 : 0
-                            text: modelData.id
-                            color: wsPill.isActive ? "#ffffff" : (itemMouse.containsMouse ? "#cccccc" : "#55555e")
-                            font.pixelSize: 10
-                            font.weight: wsPill.isActive ? Font.Medium : Font.Normal
-                            font.family: "Inter"
-
-                            Behavior on color { ColorAnimation { duration: 100 } }
-                        }
-
-                        MouseArea {
-                            id: itemMouse
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            onClicked: Hyprland.dispatch(`workspace ${modelData.id}`)
-                        }
-                    }
-                }
-            }
-        }
-
         // ================= BAR CONTENTS =================
         RowLayout {
             anchors.fill: parent
@@ -170,14 +93,14 @@ ShellRoot {
                             anchors.centerIn: parent
                             text: "󰣇"
                             color: "#ffffff"
-                            font.pixelSize: 12
-                            font.family: "JetBrains Mono Nerd Font"
+                            font.pixelSize: 13
+                            font.family: "JetBrainsMono Nerd Font"
                         }
                     }
                 }
             }
 
-            // Spacer
+            // Flex Spacer between Left and Right sides
             Item { Layout.fillWidth: true }
 
             // RIGHT MODULES
@@ -272,7 +195,7 @@ ShellRoot {
                                 text: trayModule.open ? "󰅁" : "󰅀"
                                 color: "#ffffff"
                                 font.pixelSize: 11
-                                font.family: "JetBrains Mono Nerd Font"
+                                font.family: "JetBrainsMono Nerd Font"
                             }
                         }
                     }
@@ -290,10 +213,10 @@ ShellRoot {
                         implicitHeight: 22
                         Text {
                             anchors.centerIn: parent
-                            text: Pipewire.defaultAudioSink?.audio?.muted ? "󰟎" : "󰋋"
+                            text: Pipewire.defaultAudioSink?.audio?.muted ? "󰝟" : "󰕾"
                             color: "#ffffff"
-                            font.pixelSize: 12
-                            font.family: "JetBrains Mono Nerd Font"
+                            font.pixelSize: 13
+                            font.family: "JetBrainsMono Nerd Font"
                         }
                     }
                 }
@@ -310,8 +233,8 @@ ShellRoot {
                             anchors.centerIn: parent
                             text: "󰂯"
                             color: "#ffffff"
-                            font.pixelSize: 12
-                            font.family: "JetBrains Mono Nerd Font"
+                            font.pixelSize: 13
+                            font.family: "JetBrainsMono Nerd Font"
                         }
                     }
                 }
