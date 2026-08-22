@@ -11,7 +11,7 @@ makepkg -si
 ARCHIVE-        file-roller unzip unrar p7zip
 BRIGHTNESS-     ddcutil
 LAUNCHER-       rofi-wayland
-TOPBAR-         waybar
+TOPBAR-         quickshell
 NOTIFICATION-   dunst
 NETWORK-        network-manager-applet
 AUDIO-          pavucontrol
@@ -23,7 +23,7 @@ WALLPAPER-      waypaper awww
 INFORMATION-    fastfetch
 FILE MANAGER-   nautilus gnome-disk-utility hyprpolkitagent
 
-yay -S --needed rofi-wayland waybar dunst ddcutil file-roller unzip unrar p7zip network-manager-applet pavucontrol blueman nwg-look catppuccin-gtk-theme-mocha ttf-jetbrains-mono-nerd hyprshot waypaper awww nautilus gnome-disk-utility hyprpolkitagent fastfetch
+yay -S --needed rofi-wayland quickshell dunst ddcutil file-roller unzip unrar p7zip network-manager-applet pavucontrol blueman nwg-look catppuccin-gtk-theme-mocha ttf-jetbrains-mono-nerd hyprshot waypaper awww nautilus gnome-disk-utility hyprpolkitagent fastfetch
 
 
 #APPLICATIONS
