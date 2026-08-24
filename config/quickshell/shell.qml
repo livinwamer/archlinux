@@ -8,6 +8,14 @@ import Quickshell.Widgets
 ShellRoot {
     id: root
 
+    // OLED Pitch Black Theme Palette
+    readonly property color pitchBlackBarBackground: "#000000" // Pure Pitch Black
+    readonly property color darkSurface0: "#161616"            // Dark module surface
+    readonly property color darkSurface1: "#2a2a2a"            // Hover module surface
+    readonly property color darkTextPrimary: "#ffffff"         // Pure white text/icons
+    readonly property color darkTextMuted: "#8e8e93"           // Subtle muted grey
+    readonly property color darkAlert: "#ff453a"               // Alert red for muted audio
+
     function exec(cmd) {
         Qt.createQmlObject(`
             import Quickshell.Io
@@ -19,7 +27,7 @@ ShellRoot {
         `, Qt.application, "execProcess")
     }
 
-    // --- MID-SIZED SYMMETRICAL MODULE CONTAINER ---
+    // --- ANIMATED MODULE ITEM CONTAINER ---
     component ModuleItem : Rectangle {
         id: moduleRoot
         default property alias content: loader.sourceComponent
@@ -27,13 +35,17 @@ ShellRoot {
         property var onRightClick: null
         property var onScrollUp: null
         property var onScrollDown: null
+        property bool isSquare: false
 
         implicitHeight: 22
-        implicitWidth: loader.item ? Math.max(22, Math.round(loader.item.implicitWidth) + 4) : 22
+        implicitWidth: isSquare ? 22 : (loader.item ? Math.round(loader.item.implicitWidth) + 12 : 22)
         radius: 11
-        color: mouse.containsMouse ? "#222222" : "#0a0a0a"
+        color: mouse.containsMouse ? root.darkSurface1 : root.darkSurface0
+        scale: mouse.pressed ? 0.94 : (mouse.containsMouse ? 1.04 : 1.0)
 
-        Behavior on color { ColorAnimation { duration: 100 } }
+        Behavior on color { ColorAnimation { duration: 90; easing.type: Easing.OutQuad } }
+        Behavior on implicitWidth { NumberAnimation { duration: 110; easing.type: Easing.OutExpo } }
+        Behavior on scale { NumberAnimation { duration: 80; easing.type: Easing.OutCubic } }
 
         Loader {
             id: loader
@@ -66,43 +78,39 @@ ShellRoot {
             left: true
             right: true
         }
-        height: 26
-        color: "#000000"
+        height: 28
+        color: root.pitchBlackBarBackground
 
-        // ================= BAR CONTENTS =================
         RowLayout {
             anchors.fill: parent
-            anchors.leftMargin: 4
-            anchors.rightMargin: 4
+            anchors.leftMargin: 6
+            anchors.rightMargin: 6
             spacing: 0
 
             // LEFT MODULES
             RowLayout {
-                spacing: 1
+                spacing: 5
                 Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
 
+                // App Launcher
                 ModuleItem {
+                    isSquare: true
                     onClick: () => root.exec("rofi -show drun")
-                    content: Item {
-                        implicitWidth: 22
-                        implicitHeight: 22
-                        Text {
-                            anchors.centerIn: parent
-                            text: "󰣇"
-                            color: "#ffffff"
-                            font.pixelSize: 13
-                            font.family: "JetBrainsMono Nerd Font"
-                        }
+                    content: Text {
+                        text: "󰣇"
+                        color: root.darkTextPrimary
+                        font.pixelSize: 13
+                        font.family: "JetBrainsMono Nerd Font"
                     }
                 }
             }
 
-            // Flex Spacer between Left and Right sides
+            // Flex Spacer
             Item { Layout.fillWidth: true }
 
             // RIGHT MODULES
             RowLayout {
-                spacing: 1
+                spacing: 5
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
 
                 // System Tray Drawer
@@ -111,13 +119,15 @@ ShellRoot {
                     property bool open: false
 
                     implicitHeight: 22
-                    implicitWidth: Math.round(trayContentRow.implicitWidth) + 8
+                    implicitWidth: trayModule.open ? Math.max(22, Math.round(trayContentRow.implicitWidth) + 10) : 22
                     radius: 11
                     clip: true
-                    color: trayHoverArea.containsMouse ? "#222222" : "#0a0a0a"
+                    color: trayHoverArea.containsMouse ? root.darkSurface1 : root.darkSurface0
+                    scale: trayHoverArea.pressed ? 0.96 : (trayHoverArea.containsMouse ? 1.02 : 1.0)
 
-                    Behavior on color { ColorAnimation { duration: 100 } }
-                    Behavior on implicitWidth { NumberAnimation { duration: 140; easing.type: Easing.OutExpo } }
+                    Behavior on color { ColorAnimation { duration: 90; easing.type: Easing.OutQuad } }
+                    Behavior on implicitWidth { NumberAnimation { duration: 110; easing.type: Easing.OutExpo } }
+                    Behavior on scale { NumberAnimation { duration: 80; easing.type: Easing.OutCubic } }
 
                     MouseArea {
                         id: trayHoverArea
@@ -133,7 +143,7 @@ ShellRoot {
 
                     Timer {
                         id: closeTimer
-                        interval: 150
+                        interval: 120
                         repeat: false
                         onTriggered: trayModule.open = false
                     }
@@ -141,19 +151,19 @@ ShellRoot {
                     RowLayout {
                         id: trayContentRow
                         anchors.centerIn: parent
-                        spacing: 4
+                        spacing: trayModule.open ? 6 : 0
 
                         RowLayout {
                             id: trayContainer
-                            spacing: 2
+                            spacing: 4
+                            clip: true
 
                             implicitWidth: trayModule.open ? trayRepeater.count * 18 : 0
                             opacity: trayModule.open ? 1 : 0
-                            scale: trayModule.open ? 1 : 0.8
+                            visible: trayModule.open || opacity > 0
 
-                            Behavior on implicitWidth { NumberAnimation { duration: 140; easing.type: Easing.OutExpo } }
-                            Behavior on opacity { NumberAnimation { duration: 100 } }
-                            Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutBack } }
+                            Behavior on implicitWidth { NumberAnimation { duration: 110; easing.type: Easing.OutExpo } }
+                            Behavior on opacity { NumberAnimation { duration: 80 } }
 
                             Repeater {
                                 id: trayRepeater
@@ -166,8 +176,8 @@ ShellRoot {
 
                                     IconImage {
                                         anchors.centerIn: parent
-                                        width: 13
-                                        height: 13
+                                        width: 14
+                                        height: 14
                                         source: modelData.icon ?? ""
                                     }
 
@@ -183,97 +193,79 @@ ShellRoot {
                             }
                         }
 
-                        Item {
-                            implicitWidth: trayModule.open ? 16 : 22
-                            implicitHeight: 22
+                        // Arrow Indicator Icon
+                        Text {
+                            text: trayModule.open ? "󰅁" : "󰅀"
+                            color: root.darkTextMuted
+                            font.pixelSize: 13
+                            font.family: "JetBrainsMono Nerd Font"
+                            Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
 
-                            Text {
-                                anchors.centerIn: parent
-                                text: trayModule.open ? "󰅁" : "󰅀"
-                                color: "#ffffff"
-                                font.pixelSize: 11
-                                font.family: "JetBrainsMono Nerd Font"
-                            }
+                            Behavior on color { ColorAnimation { duration: 90 } }
                         }
                     }
                 }
 
                 // Audio Module
                 ModuleItem {
+                    isSquare: true
                     onClick: () => root.exec("pavucontrol")
                     onRightClick: () => root.exec("pkill pavucontrol")
                     onScrollUp: () => root.exec("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+")
                     onScrollDown: () => root.exec("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-")
 
-                    content: Item {
-                        implicitWidth: 22
-                        implicitHeight: 22
-                        Text {
-                            anchors.centerIn: parent
-                            text: Pipewire.defaultAudioSink?.audio?.muted ? "󰝟" : "󰕾"
-                            color: "#ffffff"
-                            font.pixelSize: 13
-                            font.family: "JetBrainsMono Nerd Font"
-                        }
+                    content: Text {
+                        text: Pipewire.defaultAudioSink?.audio?.muted ? "󰝟" : "󰕾"
+                        color: Pipewire.defaultAudioSink?.audio?.muted ? root.darkAlert : root.darkTextPrimary
+                        font.pixelSize: 13
+                        font.family: "JetBrainsMono Nerd Font"
                     }
                 }
 
                 // Bluetooth Module
                 ModuleItem {
+                    isSquare: true
                     onClick: () => root.exec("blueman-manager")
                     onRightClick: () => root.exec("pkill blueman-manager")
 
-                    content: Item {
-                        implicitWidth: 22
-                        implicitHeight: 22
-                        Text {
-                            anchors.centerIn: parent
-                            text: "󰂯"
-                            color: "#ffffff"
-                            font.pixelSize: 13
-                            font.family: "JetBrainsMono Nerd Font"
-                        }
+                    content: Text {
+                        text: "󰂯"
+                        color: root.darkTextPrimary
+                        font.pixelSize: 13
+                        font.family: "JetBrainsMono Nerd Font"
                     }
                 }
-
-                // Spacer between Bluetooth & Clock
-                Item { implicitWidth: 5 }
 
                 // Clock Module
                 ModuleItem {
                     id: clockModule
+                    isSquare: false
                     property bool showDate: false
                     onClick: () => clockModule.showDate = !clockModule.showDate
 
-                    content: Item {
-                        implicitWidth: Math.round(clockText.implicitWidth) + 4
-                        implicitHeight: 22
+                    content: Text {
+                        id: clockText
+                        color: root.darkTextPrimary
+                        font.pixelSize: 11
+                        font.weight: Font.Bold
+                        font.family: "JetBrainsMono Nerd Font"
 
-                        Text {
-                            id: clockText
-                            anchors.centerIn: parent
-                            color: "#ffffff"
-                            font.pixelSize: 11
-                            font.weight: Font.Bold
-                            font.family: "Inter"
+                        function updateDisplay() {
+                            let fmt = clockModule.showDate ? "MMM d, dddd" : "hh:mm AP"
+                            clockText.text = Qt.formatDateTime(new Date(), fmt)
+                        }
 
-                            function updateDisplay() {
-                                let fmt = clockModule.showDate ? "MMM d, dddd" : "hh:mm AP"
-                                clockText.text = Qt.formatDateTime(new Date(), fmt)
-                            }
+                        Connections {
+                            target: clockModule
+                            function onShowDateChanged() { clockText.updateDisplay() }
+                        }
 
-                            Connections {
-                                target: clockModule
-                                function onShowDateChanged() { clockText.updateDisplay() }
-                            }
-
-                            Timer {
-                                interval: 1000
-                                running: true
-                                repeat: true
-                                triggeredOnStart: true
-                                onTriggered: clockText.updateDisplay()
-                            }
+                        Timer {
+                            interval: 1000
+                            running: true
+                            repeat: true
+                            triggeredOnStart: true
+                            onTriggered: clockText.updateDisplay()
                         }
                     }
                 }
