@@ -9,12 +9,12 @@ ShellRoot {
     id: root
 
     // OLED Pitch Black Theme Palette
-    readonly property color pitchBlackBarBackground: "#000000" // Pure Pitch Black
-    readonly property color darkSurface0: "#161616"            // Dark module surface
-    readonly property color darkSurface1: "#2a2a2a"            // Hover module surface
-    readonly property color darkTextPrimary: "#ffffff"         // Pure white text/icons
-    readonly property color darkTextMuted: "#8e8e93"           // Subtle muted grey
-    readonly property color darkAlert: "#ff453a"               // Alert red for muted audio
+    readonly property color pitchBlackBarBackground: "#000000"
+    readonly property color darkSurface0: "#161616"
+    readonly property color darkSurface1: "#2a2a2a"
+    readonly property color darkTextPrimary: "#ffffff"
+    readonly property color darkTextMuted: "#8e8e93"
+    readonly property color darkAlert: "#ff453a"
 
     function exec(cmd) {
         Qt.createQmlObject(`
@@ -32,7 +32,9 @@ ShellRoot {
         id: moduleRoot
         default property alias content: loader.sourceComponent
         property var onClick: null
+        property var onDoubleClick: null
         property var onRightClick: null
+        property var onRightDoubleClick: null
         property var onScrollUp: null
         property var onScrollDown: null
         property bool isSquare: false
@@ -50,6 +52,8 @@ ShellRoot {
         Loader {
             id: loader
             anchors.centerIn: parent
+            width: moduleRoot.isSquare ? 22 : implicitWidth
+            height: 22
         }
 
         MouseArea {
@@ -58,9 +62,48 @@ ShellRoot {
             hoverEnabled: true
             acceptedButtons: Qt.LeftButton | Qt.RightButton
 
+            Timer {
+                id: leftTimer
+                interval: 250
+                repeat: false
+                onTriggered: {
+                    if (moduleRoot.onClick) moduleRoot.onClick()
+                }
+            }
+
+            Timer {
+                id: rightTimer
+                interval: 250
+                repeat: false
+                onTriggered: {
+                    if (moduleRoot.onRightClick) moduleRoot.onRightClick()
+                }
+            }
+
             onClicked: (mouseEvent) => {
-                if (mouseEvent.button === Qt.LeftButton && moduleRoot.onClick) moduleRoot.onClick()
-                if (mouseEvent.button === Qt.RightButton && moduleRoot.onRightClick) moduleRoot.onRightClick()
+                if (mouseEvent.button === Qt.LeftButton) {
+                    if (moduleRoot.onDoubleClick) {
+                        if (leftTimer.running) {
+                            leftTimer.stop()
+                            moduleRoot.onDoubleClick()
+                        } else {
+                            leftTimer.restart()
+                        }
+                    } else if (moduleRoot.onClick) {
+                        moduleRoot.onClick()
+                    }
+                } else if (mouseEvent.button === Qt.RightButton) {
+                    if (moduleRoot.onRightDoubleClick) {
+                        if (rightTimer.running) {
+                            rightTimer.stop()
+                            moduleRoot.onRightDoubleClick()
+                        } else {
+                            rightTimer.restart()
+                        }
+                    } else if (moduleRoot.onRightClick) {
+                        moduleRoot.onRightClick()
+                    }
+                }
             }
 
             onWheel: (wheel) => {
@@ -83,24 +126,28 @@ ShellRoot {
 
         RowLayout {
             anchors.fill: parent
-            anchors.leftMargin: 6
-            anchors.rightMargin: 6
+            anchors.leftMargin: 2
+            anchors.rightMargin: 2
             spacing: 0
 
             // LEFT MODULES
             RowLayout {
-                spacing: 5
+                spacing: 3
                 Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
 
                 // App Launcher
                 ModuleItem {
                     isSquare: true
                     onClick: () => root.exec("rofi -show drun")
-                    content: Text {
-                        text: "󰣇"
-                        color: root.darkTextPrimary
-                        font.pixelSize: 13
-                        font.family: "JetBrainsMono Nerd Font"
+                    content: Item {
+                        anchors.fill: parent
+                        Text {
+                            anchors.centerIn: parent
+                            text: "󰣇"
+                            color: root.darkTextPrimary
+                            font.pixelSize: 13
+                            font.family: "JetBrainsMono Nerd Font"
+                        }
                     }
                 }
             }
@@ -110,7 +157,7 @@ ShellRoot {
 
             // RIGHT MODULES
             RowLayout {
-                spacing: 5
+                spacing: 3
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
 
                 // System Tray Drawer
@@ -158,7 +205,7 @@ ShellRoot {
                             spacing: 4
                             clip: true
 
-                            implicitWidth: trayModule.open ? trayRepeater.count * 18 : 0
+                            implicitWidth: trayModule.open ? trayRepeater.count * 16 : 0
                             opacity: trayModule.open ? 1 : 0
                             visible: trayModule.open || opacity > 0
 
@@ -170,14 +217,14 @@ ShellRoot {
                                 model: SystemTray.items
 
                                 Item {
-                                    implicitWidth: 16
-                                    implicitHeight: 16
+                                    implicitWidth: 14
+                                    implicitHeight: 14
                                     Layout.alignment: Qt.AlignVCenter
 
                                     IconImage {
                                         anchors.centerIn: parent
-                                        width: 14
-                                        height: 14
+                                        width: 13
+                                        height: 13
                                         source: modelData.icon ?? ""
                                     }
 
@@ -194,14 +241,17 @@ ShellRoot {
                         }
 
                         // Arrow Indicator Icon
-                        Text {
-                            text: trayModule.open ? "󰅁" : "󰅀"
-                            color: root.darkTextMuted
-                            font.pixelSize: 13
-                            font.family: "JetBrainsMono Nerd Font"
+                        Item {
+                            implicitWidth: 13
+                            implicitHeight: 13
                             Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
-
-                            Behavior on color { ColorAnimation { duration: 90 } }
+                            Text {
+                                anchors.centerIn: parent
+                                text: trayModule.open ? "󰅁" : "󰅀"
+                                color: root.darkTextPrimary
+                                font.pixelSize: 13
+                                font.family: "JetBrainsMono Nerd Font"
+                            }
                         }
                     }
                 }
@@ -214,11 +264,15 @@ ShellRoot {
                     onScrollUp: () => root.exec("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+")
                     onScrollDown: () => root.exec("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-")
 
-                    content: Text {
-                        text: Pipewire.defaultAudioSink?.audio?.muted ? "󰝟" : "󰕾"
-                        color: Pipewire.defaultAudioSink?.audio?.muted ? root.darkAlert : root.darkTextPrimary
-                        font.pixelSize: 13
-                        font.family: "JetBrainsMono Nerd Font"
+                    content: Item {
+                        anchors.fill: parent
+                        Text {
+                            anchors.centerIn: parent
+                            text: Pipewire.defaultAudioSink?.audio?.muted ? "󰝟" : "󰕾"
+                            color: Pipewire.defaultAudioSink?.audio?.muted ? root.darkAlert : root.darkTextPrimary
+                            font.pixelSize: 13
+                            font.family: "JetBrainsMono Nerd Font"
+                        }
                     }
                 }
 
@@ -228,11 +282,33 @@ ShellRoot {
                     onClick: () => root.exec("blueman-manager")
                     onRightClick: () => root.exec("pkill blueman-manager")
 
-                    content: Text {
-                        text: "󰂯"
-                        color: root.darkTextPrimary
-                        font.pixelSize: 13
-                        font.family: "JetBrainsMono Nerd Font"
+                    content: Item {
+                        anchors.fill: parent
+                        Text {
+                            anchors.centerIn: parent
+                            text: "󰂯"
+                            color: root.darkTextPrimary
+                            font.pixelSize: 13
+                            font.family: "JetBrainsMono Nerd Font"
+                        }
+                    }
+                }
+
+                // Power Button Module (Double-click required)
+                ModuleItem {
+                    isSquare: true
+                    onDoubleClick: () => root.exec("systemctl poweroff")
+                    onRightDoubleClick: () => root.exec("systemctl reboot")
+
+                    content: Item {
+                        anchors.fill: parent
+                        Text {
+                            anchors.centerIn: parent
+                            text: "󰐥"
+                            color: root.darkTextPrimary
+                            font.pixelSize: 13
+                            font.family: "JetBrainsMono Nerd Font"
+                        }
                     }
                 }
 
@@ -243,29 +319,34 @@ ShellRoot {
                     property bool showDate: false
                     onClick: () => clockModule.showDate = !clockModule.showDate
 
-                    content: Text {
-                        id: clockText
-                        color: root.darkTextPrimary
-                        font.pixelSize: 11
-                        font.weight: Font.Bold
-                        font.family: "JetBrainsMono Nerd Font"
+                    content: Item {
+                        implicitWidth: clockText.implicitWidth
+                        implicitHeight: 22
+                        Text {
+                            id: clockText
+                            anchors.centerIn: parent
+                            color: root.darkTextPrimary
+                            font.pixelSize: 11
+                            font.weight: Font.Bold
+                            font.family: "JetBrainsMono Nerd Font"
 
-                        function updateDisplay() {
-                            let fmt = clockModule.showDate ? "MMM d, dddd" : "hh:mm AP"
-                            clockText.text = Qt.formatDateTime(new Date(), fmt)
-                        }
+                            function updateDisplay() {
+                                let fmt = clockModule.showDate ? "MMM d, dddd" : "hh:mm AP"
+                                clockText.text = Qt.formatDateTime(new Date(), fmt)
+                            }
 
-                        Connections {
-                            target: clockModule
-                            function onShowDateChanged() { clockText.updateDisplay() }
-                        }
+                            Connections {
+                                target: clockModule
+                                function onShowDateChanged() { clockText.updateDisplay() }
+                            }
 
-                        Timer {
-                            interval: 1000
-                            running: true
-                            repeat: true
-                            triggeredOnStart: true
-                            onTriggered: clockText.updateDisplay()
+                            Timer {
+                                interval: 1000
+                                running: true
+                                repeat: true
+                                triggeredOnStart: true
+                                onTriggered: clockText.updateDisplay()
+                            }
                         }
                     }
                 }
