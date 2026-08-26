@@ -143,7 +143,7 @@ ShellRoot {
                         anchors.fill: parent
                         Text {
                             anchors.centerIn: parent
-                            text: "󰣇"
+                            text: "\uf303"
                             color: root.darkTextPrimary
                             font.pixelSize: 13
                             font.family: "JetBrainsMono Nerd Font"
@@ -247,7 +247,7 @@ ShellRoot {
                             Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
                             Text {
                                 anchors.centerIn: parent
-                                text: trayModule.open ? "󰅁" : "󰅀"
+                                text: trayModule.open ? "\uf105" : "\uf104"
                                 color: root.darkTextPrimary
                                 font.pixelSize: 13
                                 font.family: "JetBrainsMono Nerd Font"
@@ -256,7 +256,7 @@ ShellRoot {
                     }
                 }
 
-                // Audio Module
+                // Audio Module (\uf027 Icon Only)
                 ModuleItem {
                     isSquare: true
                     onClick: () => root.exec("pavucontrol")
@@ -268,9 +268,9 @@ ShellRoot {
                         anchors.fill: parent
                         Text {
                             anchors.centerIn: parent
-                            text: Pipewire.defaultAudioSink?.audio?.muted ? "󰝟" : "󰕾"
+                            text: Pipewire.defaultAudioSink?.audio?.muted ? "\uf026" : "\uf027"
                             color: Pipewire.defaultAudioSink?.audio?.muted ? root.darkAlert : root.darkTextPrimary
-                            font.pixelSize: 13
+                            font.pixelSize: 11
                             font.family: "JetBrainsMono Nerd Font"
                         }
                     }
@@ -286,27 +286,9 @@ ShellRoot {
                         anchors.fill: parent
                         Text {
                             anchors.centerIn: parent
-                            text: "󰂯"
+                            text: "\uf293"
                             color: root.darkTextPrimary
-                            font.pixelSize: 13
-                            font.family: "JetBrainsMono Nerd Font"
-                        }
-                    }
-                }
-
-                // Power Button Module (Double-click required)
-                ModuleItem {
-                    isSquare: true
-                    onDoubleClick: () => root.exec("systemctl poweroff")
-                    onRightDoubleClick: () => root.exec("systemctl reboot")
-
-                    content: Item {
-                        anchors.fill: parent
-                        Text {
-                            anchors.centerIn: parent
-                            text: "󰐥"
-                            color: root.darkTextPrimary
-                            font.pixelSize: 13
+                            font.pixelSize: 11
                             font.family: "JetBrainsMono Nerd Font"
                         }
                     }
