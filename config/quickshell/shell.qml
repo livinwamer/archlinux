@@ -8,7 +8,6 @@ import Quickshell.Widgets
 ShellRoot {
     id: root
 
-    // OLED Pitch Black Theme Palette
     readonly property color pitchBlackBarBackground: "#000000"
     readonly property color darkSurface0: "#161616"
     readonly property color darkSurface1: "#2a2a2a"
@@ -27,9 +26,9 @@ ShellRoot {
         `, Qt.application, "execProcess")
     }
 
-    // --- ANIMATED MODULE ITEM CONTAINER ---
     component ModuleItem : Rectangle {
         id: moduleRoot
+
         default property alias content: loader.sourceComponent
         property var onClick: null
         property var onDoubleClick: null
@@ -43,11 +42,6 @@ ShellRoot {
         implicitWidth: isSquare ? 22 : (loader.item ? Math.round(loader.item.implicitWidth) + 12 : 22)
         radius: 11
         color: mouse.containsMouse ? root.darkSurface1 : root.darkSurface0
-        scale: mouse.pressed ? 0.94 : (mouse.containsMouse ? 1.04 : 1.0)
-
-        Behavior on color { ColorAnimation { duration: 90; easing.type: Easing.OutQuad } }
-        Behavior on implicitWidth { NumberAnimation { duration: 110; easing.type: Easing.OutExpo } }
-        Behavior on scale { NumberAnimation { duration: 80; easing.type: Easing.OutCubic } }
 
         Loader {
             id: loader
@@ -64,20 +58,14 @@ ShellRoot {
 
             Timer {
                 id: leftTimer
-                interval: 250
-                repeat: false
-                onTriggered: {
-                    if (moduleRoot.onClick) moduleRoot.onClick()
-                }
+                interval: 140
+                onTriggered: if (moduleRoot.onClick) moduleRoot.onClick()
             }
 
             Timer {
                 id: rightTimer
-                interval: 250
-                repeat: false
-                onTriggered: {
-                    if (moduleRoot.onRightClick) moduleRoot.onRightClick()
-                }
+                interval: 140
+                onTriggered: if (moduleRoot.onRightClick) moduleRoot.onRightClick()
             }
 
             onClicked: (mouseEvent) => {
@@ -113,9 +101,9 @@ ShellRoot {
         }
     }
 
-    // --- MAIN BAR WINDOW ---
     PanelWindow {
         id: panel
+
         anchors {
             top: true
             left: true
@@ -130,15 +118,14 @@ ShellRoot {
             anchors.rightMargin: 2
             spacing: 0
 
-            // LEFT MODULES
             RowLayout {
                 spacing: 3
                 Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
 
-                // App Launcher
                 ModuleItem {
                     isSquare: true
                     onClick: () => root.exec("rofi -show drun")
+
                     content: Item {
                         anchors.fill: parent
                         Text {
@@ -152,15 +139,12 @@ ShellRoot {
                 }
             }
 
-            // Flex Spacer
             Item { Layout.fillWidth: true }
 
-            // RIGHT MODULES
             RowLayout {
                 spacing: 3
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
 
-                // System Tray Drawer
                 Rectangle {
                     id: trayModule
                     property bool open: false
@@ -170,29 +154,14 @@ ShellRoot {
                     radius: 11
                     clip: true
                     color: trayHoverArea.containsMouse ? root.darkSurface1 : root.darkSurface0
-                    scale: trayHoverArea.pressed ? 0.96 : (trayHoverArea.containsMouse ? 1.02 : 1.0)
-
-                    Behavior on color { ColorAnimation { duration: 90; easing.type: Easing.OutQuad } }
-                    Behavior on implicitWidth { NumberAnimation { duration: 110; easing.type: Easing.OutExpo } }
-                    Behavior on scale { NumberAnimation { duration: 80; easing.type: Easing.OutCubic } }
 
                     MouseArea {
                         id: trayHoverArea
                         anchors.fill: parent
                         hoverEnabled: true
 
-                        onEntered: {
-                            closeTimer.stop()
-                            trayModule.open = true
-                        }
-                        onExited: closeTimer.restart()
-                    }
-
-                    Timer {
-                        id: closeTimer
-                        interval: 120
-                        repeat: false
-                        onTriggered: trayModule.open = false
+                        onEntered: trayModule.open = true
+                        onExited: trayModule.open = false
                     }
 
                     RowLayout {
@@ -204,13 +173,8 @@ ShellRoot {
                             id: trayContainer
                             spacing: 4
                             clip: true
-
                             implicitWidth: trayModule.open ? trayRepeater.count * 16 : 0
-                            opacity: trayModule.open ? 1 : 0
-                            visible: trayModule.open || opacity > 0
-
-                            Behavior on implicitWidth { NumberAnimation { duration: 110; easing.type: Easing.OutExpo } }
-                            Behavior on opacity { NumberAnimation { duration: 80 } }
+                            visible: trayModule.open
 
                             Repeater {
                                 id: trayRepeater
@@ -240,11 +204,11 @@ ShellRoot {
                             }
                         }
 
-                        // Arrow Indicator Icon
                         Item {
                             implicitWidth: 13
                             implicitHeight: 13
                             Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
+
                             Text {
                                 anchors.centerIn: parent
                                 text: trayModule.open ? "\uf105" : "\uf104"
@@ -256,7 +220,6 @@ ShellRoot {
                     }
                 }
 
-                // Audio Module (\uf027 Icon Only)
                 ModuleItem {
                     isSquare: true
                     onClick: () => root.exec("pavucontrol")
@@ -276,7 +239,6 @@ ShellRoot {
                     }
                 }
 
-                // Bluetooth Module
                 ModuleItem {
                     isSquare: true
                     onClick: () => root.exec("blueman-manager")
@@ -294,7 +256,6 @@ ShellRoot {
                     }
                 }
 
-                // Clock Module
                 ModuleItem {
                     id: clockModule
                     isSquare: false
@@ -304,6 +265,7 @@ ShellRoot {
                     content: Item {
                         implicitWidth: clockText.implicitWidth
                         implicitHeight: 22
+
                         Text {
                             id: clockText
                             anchors.centerIn: parent
