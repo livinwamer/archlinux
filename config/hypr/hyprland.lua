@@ -1,9 +1,13 @@
+-- ============================================================
+-- VARIABLES & PREFERENCES
+-- ============================================================
+
 local terminal = "kitty"
 local fileManager = "nautilus"
 local menu = "rofi -show drun"
 
 -- ============================================================
--- MONITOR
+-- MONITOR & DISPLAY
 -- ============================================================
 
 hl.monitor({
@@ -29,7 +33,7 @@ hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "wayland")
 
 -- ============================================================
--- LOOK AND FEEL
+-- CORE CONFIGURATION
 -- ============================================================
 
 hl.config({
@@ -37,44 +41,19 @@ hl.config({
         gaps_in = 0,
         gaps_out = 0,
         border_size = 0,
-        col = {
-            active_border = "rgba(000000ff)",
-            inactive_border = "rgba(000000ff)",
-        },
         resize_on_border = true,
         allow_tearing = false,
         layout = "dwindle",
-
-        snap = {
-            enabled = true,
-        },
+        snap = { enabled = true },
     },
 
-    dwindle = {
-        preserve_split = true,
-    },
-
-    master = {
-        new_status = "master",
-    },
-
-    group = {
-        col = {
-            border_active = "rgba(000000ff)",
-            border_inactive = "rgba(000000ff)",
-            border_locked_active = "rgba(000000ff)",
-            border_locked_inactive = "rgba(000000ff)",
-        },
-    },
+    dwindle = { preserve_split = true },
 
     decoration = {
         rounding = 0,
-        shadow = {
-            enabled = true,
-        },
+        shadow = { enabled = true },
         active_opacity = 1.0,
         inactive_opacity = 0.95,
-        fullscreen_opacity = 1.0,
 
         blur = {
             enabled = true,
@@ -82,28 +61,21 @@ hl.config({
             passes = 3,
             new_optimizations = true,
             ignore_opacity = true,
-            xray = false,
             special = true,
         },
     },
 
-    animations = {
-        enabled = true,
-    },
+    animations = { enabled = true },
 
     misc = {
         vrr = 0,
         disable_hyprland_logo = true,
         disable_splash_rendering = true,
         force_default_wallpaper = 0,
-        anr_missed_pings = 5,
-        allow_session_lock_restore = true,
         middle_click_paste = false,
     },
 
-    xwayland = {
-        force_zero_scaling = true,
-    },
+    xwayland = { force_zero_scaling = true },
 
     input = {
         kb_layout = "us",
@@ -112,6 +84,7 @@ hl.config({
         repeat_rate = 35,
         accel_profile = "flat",
         scroll_method = "on_button_down",
+        follow_mouse = 1,
 
         touchpad = {
             natural_scroll = true,
@@ -119,124 +92,33 @@ hl.config({
             clickfinger_behavior = true,
             scroll_factor = 0.5,
         },
-
-        special_fallthrough = true,
-        follow_mouse = 1,
     },
 })
 
 -- ============================================================
--- ANIMATIONS
+-- ANIMATIONS & CURVES
 -- ============================================================
 
-hl.curve("m3_emphasized", {
-    type = "bezier",
-    points = {
-        { 0.2, 0.0 },
-        { 0.0, 1.0 },
-    },
-})
+hl.curve("m3_emphasized", { type = "bezier", points = { { 0.2, 0.0 }, { 0.0, 1.0 } } })
+hl.curve("m3_decelerate", { type = "bezier", points = { { 0.05, 0.7 }, { 0.1, 1.0 } } })
+hl.curve("m3_accelerate", { type = "bezier", points = { { 0.3, 0.0 }, { 0.8, 0.15 } } })
 
-hl.curve("m3_decelerate", {
-    type = "bezier",
-    points = {
-        { 0.05, 0.7 },
-        { 0.1, 1.0 },
-    },
-})
-
-hl.curve("m3_accelerate", {
-    type = "bezier",
-    points = {
-        { 0.3, 0.0 },
-        { 0.8, 0.15 },
-    },
-})
-
-hl.curve("liner", {
-    type = "bezier",
-    points = {
-        { 1.0, 1.0 },
-        { 1.0, 1.0 },
-    },
-})
-
-hl.animation({
-    leaf = "windows",
-    enabled = true,
-    speed = 3,
-    bezier = "m3_decelerate",
-    style = "popin 80%",
-})
-
-hl.animation({
-    leaf = "windowsIn",
-    enabled = true,
-    speed = 3,
-    bezier = "m3_decelerate",
-    style = "popin 80%",
-})
-
-hl.animation({
-    leaf = "windowsOut",
-    enabled = true,
-    speed = 2.5,
-    bezier = "m3_accelerate",
-    style = "popin 85%",
-})
-
-hl.animation({
-    leaf = "windowsMove",
-    enabled = true,
-    speed = 3,
-    bezier = "m3_emphasized",
-    style = "slide",
-})
-
-hl.animation({
-    leaf = "border",
-    enabled = true,
-    speed = 1,
-    bezier = "liner",
-})
-
-hl.animation({
-    leaf = "borderangle",
-    enabled = true,
-    speed = 15,
-    bezier = "liner",
-    once = true,
-})
-
-hl.animation({
-    leaf = "fade",
-    enabled = true,
-    speed = 2,
-    bezier = "m3_decelerate",
-})
-
-hl.animation({
-    leaf = "workspaces",
-    enabled = true,
-    speed = 3.5,
-    bezier = "m3_emphasized",
-    style = "slide",
-})
+hl.animation({ leaf = "windows", enabled = true, speed = 3, bezier = "m3_decelerate", style = "popin 80%" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 2.5, bezier = "m3_accelerate", style = "popin 85%" })
+hl.animation({ leaf = "windowsMove", enabled = true, speed = 3, bezier = "m3_emphasized", style = "slide" })
+hl.animation({ leaf = "fade", enabled = true, speed = 2, bezier = "m3_decelerate" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 3.5, bezier = "m3_emphasized", style = "slide" })
 
 -- ============================================================
--- AUTOSTART / SERVICES
+-- AUTOSTART & SERVICES
 -- ============================================================
 
 hl.on("hyprland.start", function()
-    -- Update environment variables for systemd/dbus
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-
-    -- Restart portals in correct sequence to prevent black screen in OBS
     hl.exec_cmd("systemctl --user stop xdg-desktop-portal xdg-desktop-portal-hyprland")
     hl.exec_cmd("systemctl --user start xdg-desktop-portal-hyprland")
     hl.exec_cmd("systemctl --user start xdg-desktop-portal")
 
-    -- Your existing autostart apps
     hl.exec_cmd("systemctl --user enable --now hyprpolkitagent.service")
     hl.exec_cmd("quickshell")
     hl.exec_cmd("waypaper --restore")
@@ -244,103 +126,54 @@ hl.on("hyprland.start", function()
 end)
 
 -- ============================================================
--- BRIGHTNESS
+-- GENERAL KEYBINDS
 -- ============================================================
 
--- Brightness: 0%
-hl.bind("ALT + minus", function()
-    hl.exec_cmd(
-        [[notify-send -e -u low -h string:x-canonical-private-synchronous:brightness_notif -h int:value:0 "🔆 Brightness: 0%" && ddcutil setvcp 10 0]]
-    )
-end)
-
--- Brightness: 50%
-hl.bind("ALT + equal", function()
-    hl.exec_cmd(
-        [[notify-send -e -u low -h string:x-canonical-private-synchronous:brightness_notif -h int:value:50 "🔆 Brightness: 50%" && ddcutil setvcp 10 50]]
-    )
-end)
-
--- Brightness: 100%
-hl.bind("ALT + BackSpace", function()
-    hl.exec_cmd(
-        [[notify-send -e -u low -h string:x-canonical-private-synchronous:brightness_notif -h int:value:100 "🔆 Brightness: 100%" && ddcutil setvcp 10 100]]
-    )
-end)
-
--- ============================================================
--- SCREENSHOTS
--- ============================================================
-
-hl.bind("ALT + Print", hl.dsp.exec_cmd(
-    'HYPRSHOT_DIR=~/Pictures/Screenshots hyprshot -m window -s'
-))
-
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd(
-    'HYPRSHOT_DIR=~/Pictures/Screenshots hyprshot -m region -s'
-))
-
-hl.bind("SUPER + Print", hl.dsp.exec_cmd(
-    'HYPRSHOT_DIR=~/Pictures/Screenshots hyprshot -m output -s'
-))
-
-hl.bind("SUPER + A", hl.dsp.exec_cmd(
-    'hyprshot -m region --clipboard-only -s'
-))
-
--- ============================================================
--- KEYBINDS
--- ============================================================
-
+-- Applications & Launcher
 hl.bind("SUPER + Return", hl.dsp.exec_cmd(terminal))
 hl.bind("SUPER + W", hl.dsp.exec_cmd("google-chrome-stable"))
-hl.bind("SUPER + Q", hl.dsp.window.close())
 hl.bind("SUPER + E", hl.dsp.exec_cmd(fileManager))
 hl.bind("SUPER + R", hl.dsp.exec_cmd(menu))
 hl.bind("SUPER + T", hl.dsp.exec_cmd("pkill -x quickshell || quickshell"))
-hl.bind("SUPER + M", hl.dsp.exec_cmd(
-    "command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch exit"
-))
+hl.bind("SUPER + Y", hl.dsp.exec_cmd("waypaper --random"))
+hl.bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd("resources"))
+hl.bind("SUPER + V", hl.dsp.exec_cmd("pavucontrol"))
+hl.bind("SUPER + B", hl.dsp.exec_cmd("blueman-manager"))
 
+-- Window Management
+hl.bind("SUPER + Q", hl.dsp.window.close())
 hl.bind("SUPER + G", hl.dsp.window.float())
-hl.bind("SUPER + V", hl.dsp.window.pseudo())
 hl.bind("SUPER + F", hl.dsp.window.fullscreen())
-
 hl.bind("ALT + Tab", hl.dsp.window.cycle_next())
 
+-- System & Session Controls
+hl.bind("SUPER + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch exit"))
 hl.bind("CTRL + SHIFT + P", hl.dsp.exec_cmd("systemctl poweroff"))
 hl.bind("CTRL + SHIFT + O", hl.dsp.exec_cmd("systemctl reboot"))
 hl.bind("CTRL + SHIFT + L", hl.dsp.exit())
 
-hl.bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd("resources"))
-hl.bind("SUPER + Y", hl.dsp.exec_cmd("waypaper --random"))
-
--- Mouse window movement / resizing
+-- Mouse Controls
 hl.bind("SUPER + mouse:272", hl.dsp.window.drag())
 hl.bind("SUPER + mouse:273", hl.dsp.window.resize())
 
 -- ============================================================
--- WORKSPACES
+-- WORKSPACES & NAVIGATION
 -- ============================================================
 
+-- Workspaces 1-9
 for i = 1, 9 do
     hl.bind("SUPER + " .. i, hl.dsp.focus({ workspace = i }))
-end
-
-hl.bind("SUPER + 0", hl.dsp.focus({ workspace = 10 }))
-hl.bind("SUPER + Tab", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind("SUPER + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind("SUPER + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
-
--- ============================================================
--- MOVE WINDOWS TO WORKSPACES
--- ============================================================
-
-for i = 1, 9 do
     hl.bind("ALT + " .. i, hl.dsp.window.move({ workspace = i }))
 end
 
+-- Workspace 10
+hl.bind("SUPER + 0", hl.dsp.focus({ workspace = 10 }))
 hl.bind("ALT + 0", hl.dsp.window.move({ workspace = 10 }))
+
+-- Dynamic / Directional Navigation
+hl.bind("SUPER + Tab", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind("SUPER + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind("SUPER + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
 hl.bind("ALT + Left", hl.dsp.focus({ direction = "l" }))
 hl.bind("ALT + Right", hl.dsp.focus({ direction = "r" }))
@@ -348,83 +181,89 @@ hl.bind("ALT + Up", hl.dsp.focus({ direction = "u" }))
 hl.bind("ALT + Down", hl.dsp.focus({ direction = "d" }))
 
 -- ============================================================
--- AUDIO
+-- HARDWARE CONTROLS (BRIGHTNESS & AUDIO)
 -- ============================================================
 
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"))
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"))
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"))
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("pamixer -i 5"))
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("pamixer -d 5"))
+-- Brightness Controls
+local function set_brightness(val)
+    hl.exec_cmd(string.format('sh -c "notify-send -e -u low -h string:x-canonical-private-synchronous:brightness_notif -h int:value:%d \'Brightness: %d%%\'; ddcutil setvcp 10 %d"', val, val, val))
+end
 
-hl.bind("CTRL + Up", hl.dsp.exec_cmd(
-    "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+ && wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2*100)}' | xargs -I[] notify-send -e -u low -h string:x-canonical-private-synchronous:volume_notif -h int:value:[] \"🔊 Volume: []%\""
-), { repeating = true })
+hl.bind("ALT + minus", function() set_brightness(0) end)
+hl.bind("ALT + equal", function() set_brightness(50) end)
+hl.bind("ALT + BackSpace", function() set_brightness(100) end)
 
-hl.bind("CTRL + Down", hl.dsp.exec_cmd(
-    "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%- && wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2*100)}' | xargs -I[] notify-send -e -u low -h string:x-canonical-private-synchronous:volume_notif -h int:value:[] \"🔉 Volume: []%\""
-), { repeating = true })
+-- Media Keys
+hl.bind("XF86AudioPlay", function() hl.exec_cmd("playerctl play-pause") end)
+hl.bind("XF86AudioNext", function() hl.exec_cmd("playerctl next") end)
+hl.bind("XF86AudioPrev", function() hl.exec_cmd("playerctl previous") end)
 
+-- Volume Helper
+local function change_volume(delta)
+    local cmd = string.format([[
+        bash -c '
+            wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ %s
+            VOL=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk "{print int(\$2 * 100)}")
+            notify-send -e -u low -h string:x-canonical-private-synchronous:volume_notif -h int:value:$VOL "Volume: ${VOL}%%"
+        '
+    ]], delta)
+    hl.exec_cmd(cmd)
+end
+
+-- Volume Keys
+hl.bind("XF86AudioRaiseVolume", function() change_volume("5%+") end)
+hl.bind("XF86AudioLowerVolume", function() change_volume("5%-") end)
+hl.bind("CTRL + Up", function() change_volume("5%+") end, { repeating = true })
+hl.bind("CTRL + Down", function() change_volume("5%-") end, { repeating = true })
+
+hl.bind("XF86AudioMute", function()
+    hl.exec_cmd([[
+        bash -c '
+            wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+            MUTED=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q MUTED && echo "Muted" || echo "Unmuted")
+            notify-send -e -u low -h string:x-canonical-private-synchronous:volume_notif "Audio $MUTED"
+        '
+    ]])
+end)
+
+-- Switch Audio Playback Output
 hl.bind("ALT + grave", function()
     hl.exec_cmd([[
-        current="$(pactl get-default-sink)"
-
-        next_sink="$(
-            pactl list short sinks |
-            awk -v current="$current" '
-                {
-                    sinks[NR] = $2
-                }
-                END {
-                    for (i = 1; i <= NR; i++) {
-                        if (sinks[i] == current) {
-                            next_idx = (i % NR) + 1
-                            print sinks[next_idx]
-                            exit
-                        }
-                    }
-                }
-            '
-        )"
-
-        pactl set-default-sink "$next_sink"
-
-        description="$(
-            pactl --format=json list sinks |
-            jq -r --arg sink "$next_sink" '
-                .[] |
-                select(.name == $sink) |
-                .description
-            '
-        )"
-
-        notify-send \
-            -h boolean:transient:true \
-            -r 9999 \
-            -t 2000 \
-            "Audio Output Switched" \
-            "$description"
+        sh -c '
+            current="$(pactl get-default-sink)"
+            next_sink="$(pactl list short sinks | awk -v current="$current" "{sinks[NR] = \$2} END {for (i = 1; i <= NR; i++) {if (sinks[i] == current) {print sinks[(i % NR) + 1]; exit}}}")"
+            if [ -n "$next_sink" ]; then
+                pactl set-default-sink "$next_sink"
+                desc="$(pactl --format=json list sinks | jq -r --arg sink "$next_sink" ".[] | select(.name == \$sink) | .description")"
+                notify-send -h boolean:transient:true -r 9999 -t 2000 "Audio Output Switched" "$desc"
+            fi
+        '
     ]])
 end)
 
 -- ============================================================
--- GESTURES
+-- UTILITIES & SCREENSHOTS
+-- ============================================================
+hl.bind("SUPER + Print", hl.dsp.exec_cmd('HYPRSHOT_DIR=~/Pictures/Screenshots hyprshot -m output -s'))
+hl.bind("ALT + Print", hl.dsp.exec_cmd('HYPRSHOT_DIR=~/Pictures/Screenshots hyprshot -m window -s'))
+hl.bind("SUPER + S", hl.dsp.exec_cmd('hyprshot -m region --clipboard-only -s'))
+
+-- ============================================================
+-- TOUCHPAD GESTURES
+-- ============================================================
+hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+hl.gesture({ fingers = 3, direction = "pinchin", action = "float" })
+hl.gesture({ fingers = 3, direction = "pinchout", action = "float" })
+
+
+-- ============================================================
+-- UTILITY WINDOW RULES
 -- ============================================================
 
-hl.gesture({
-    fingers = 3,
-    direction = "horizontal",
-    action = "workspace",
-})
+-- Audio Control (Pavucontrol)
+hl.window_rule({ match = { class = "pavucontrol" }, float = true, center = true, size = "800 600" })
+hl.window_rule({ match = { class = "org.pulseaudio.pavucontrol" }, float = true, center = true, size = "800 600" })
 
-hl.gesture({
-    fingers = 3,
-    direction = "pinchin",
-    action = "float",
-})
-
-hl.gesture({
-    fingers = 3,
-    direction = "pinchout",
-    action = "float",
-})
+-- Bluetooth Manager (Blueman)
+hl.window_rule({ match = { class = "blueman-manager" }, float = true, center = true, size = "800 600" })
+hl.window_rule({ match = { class = "Blueman-manager" }, float = true, center = true, size = "800 600" })
