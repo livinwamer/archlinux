@@ -58,13 +58,13 @@ ShellRoot {
 
             Timer {
                 id: leftTimer
-                interval: 140
+                interval: 100
                 onTriggered: if (moduleRoot.onClick) moduleRoot.onClick()
             }
 
             Timer {
                 id: rightTimer
-                interval: 140
+                interval: 100
                 onTriggered: if (moduleRoot.onRightClick) moduleRoot.onRightClick()
             }
 
