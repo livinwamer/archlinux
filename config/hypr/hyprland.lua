@@ -42,7 +42,7 @@ hl.config({
         gaps_out = 0,
         border_size = 0,
         resize_on_border = true,
-        allow_tearing = false,
+        allow_tearing = true,
         layout = "dwindle",
         snap = { enabled = true },
     },
@@ -118,9 +118,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user stop xdg-desktop-portal xdg-desktop-portal-hyprland")
     hl.exec_cmd("systemctl --user start xdg-desktop-portal-hyprland")
     hl.exec_cmd("systemctl --user start xdg-desktop-portal")
-
     hl.exec_cmd("systemctl --user enable --now hyprpolkitagent.service")
-    hl.exec_cmd("quickshell")
+
     hl.exec_cmd("waypaper --restore")
     hl.exec_cmd("dunst")
 end)
@@ -139,6 +138,7 @@ hl.bind("SUPER + Y", hl.dsp.exec_cmd("waypaper --random"))
 hl.bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd("resources"))
 hl.bind("SUPER + V", hl.dsp.exec_cmd("pavucontrol"))
 hl.bind("SUPER + B", hl.dsp.exec_cmd("blueman-manager"))
+hl.bind("SUPER + N", hl.dsp.exec_cmd("nm-connection-editor"))
 
 -- Window Management
 hl.bind("SUPER + Q", hl.dsp.window.close())
@@ -246,7 +246,7 @@ end)
 -- ============================================================
 hl.bind("SUPER + Print", hl.dsp.exec_cmd('HYPRSHOT_DIR=~/Pictures/Screenshots hyprshot -m output -s'))
 hl.bind("ALT + Print", hl.dsp.exec_cmd('HYPRSHOT_DIR=~/Pictures/Screenshots hyprshot -m window -s'))
-hl.bind("SUPER + S", hl.dsp.exec_cmd('hyprshot -m region --clipboard-only -s'))
+hl.bind("SUPER + A", hl.dsp.exec_cmd('hyprshot -m region --clipboard-only -s'))
 
 -- ============================================================
 -- TOUCHPAD GESTURES
