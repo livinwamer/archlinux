@@ -117,7 +117,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("waypaper --restore")
     hl.exec_cmd("dunst")
     hl.exec_cmd("quickshell")
-    hl.exec_cmd("qbittorrent --iconic")
+    hl.exec_cmd("qbittorrent")
 end)
 
 -- ============================================================
