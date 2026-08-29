@@ -25,13 +25,9 @@ hl.monitor({
 hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
 hl.env("XDG_SESSION_TYPE", "wayland")
 hl.env("GDK_BACKEND", "wayland,x11,*")
-hl.env("CLUTTER_BACKEND", "wayland")
-hl.env("_JAVA_AWT_WM_NONREPARENTING", "1")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
-hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", "1")
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
-hl.env("ELECTRON_OZONE_PLATFORM_HINT", "wayland")
-
+hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 -- ============================================================
 -- CORE CONFIGURATION
 -- ============================================================
@@ -115,13 +111,13 @@ hl.animation({ leaf = "workspaces", enabled = true, speed = 3.5, bezier = "m3_em
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-    hl.exec_cmd("systemctl --user stop xdg-desktop-portal xdg-desktop-portal-hyprland")
-    hl.exec_cmd("systemctl --user start xdg-desktop-portal-hyprland")
-    hl.exec_cmd("systemctl --user start xdg-desktop-portal")
+    hl.exec_cmd("systemctl --user restart xdg-desktop-portal-hyprland xdg-desktop-portal")
     hl.exec_cmd("systemctl --user enable --now hyprpolkitagent.service")
 
     hl.exec_cmd("waypaper --restore")
     hl.exec_cmd("dunst")
+    hl.exec_cmd("quickshell")
+    hl.exec_cmd("qbittorrent --iconic")
 end)
 
 -- ============================================================
