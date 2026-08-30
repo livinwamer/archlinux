@@ -1,7 +1,15 @@
 [global]
+    # Specify a reliable icon theme
+    icon_theme = "Papirus"  # Or whatever icon theme you have installed
+    enable_recursive_icon_lookup = true
+
+    # Ensure your font supports any symbols or notification icons you use
+    font = "JetBrainsMono Nerd Font 10"
     ### Layout ###
     origin = top-right
     offset = (24, 24)
+
+
 
     # Sleek width & height to fit content beautifully
     width = 300
