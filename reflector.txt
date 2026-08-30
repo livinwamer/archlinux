@@ -1,6 +1,0 @@
-sudo pacman -S reflector
-
-sudo reflector --country BD,SG,IN --latest 20 --protocol https --sort rate --save /etc/pacman.d/mirrorlist
-
-sudo nano /etc/pacman.conf
-ParallelDownloads = 10
