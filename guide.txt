@@ -27,3 +27,17 @@ chsh -s /usr/bin/bash
 #Fix_Bangla_Fonts
 curl -sSL https://raw.githubusercontent.com/tazihad/bangla-font-fix-linux/main/fonts-bangla-download.sh | sh
 curl -sSL https://raw.githubusercontent.com/tazihad/bangla-font-fix-linux/main/bangla-nirmalaui-default.sh | sh
+
+#BLUETOOTH
+yay -S bluevein-bin
+sudo systemctl enable --now bluevein
+sudo systemctl status bluevein
+
+#BOOTLOADER
+sudo nano /boot/loader/loader.conf
+///
+timeout 0
+default arch-linux.efi
+console-mode max
+editor no
+auto-firmware no
