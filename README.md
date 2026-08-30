@@ -7,4 +7,4 @@ gh repo clone livinwamer/archlinux /tmp/archlinux <br>
 cd /tmp/archlinux <br>
 chmod +x install.sh <br>
 ./install.sh <br>
-cd ~ && rm -rf /tmp/archlinux <br>
+
