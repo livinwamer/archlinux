@@ -1,7 +1,0 @@
-sudo nano /boot/loader/loader.conf
-///
-timeout 0
-default arch-linux.efi
-console-mode max
-editor no
-auto-firmware no
