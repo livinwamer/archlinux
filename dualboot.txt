@@ -1,15 +1,5 @@
-DUAL BOOT ORDER
-Install Windows 
-Leave some free space for linux /
-After installing resize the efi partition (1024MB)
-Install Linux
-Manual Partition
-Set the remaining space to btrfs / (root)
-Set the efi partition to /boot (boot)
-
-
 sudo nano /boot/loader/loader.conf
-
+///
 timeout 0
 default arch-linux.efi
 console-mode max
