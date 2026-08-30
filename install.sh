@@ -1,39 +1,68 @@
 #!/usr/bin/env bash
+# Minimal Hyprland + Quickshell Arch Linux Post-Install Script
 
-# Exit immediately if a command exits with a non-zero status
 set -e
 
-# Directories definition
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-CONFIG_SOURCE="$SCRIPT_DIR/config"
-TARGET_DIR="$HOME/.config"
-BACKUP_DIR="$HOME/.config_backup_$(date +%Y%m%d_%H%M%S)"
+REPO_URL="https://github.com/livinwamer/archlinux.git"
+TEMP_DIR="/tmp/dotfiles-repo"
 
-echo "==> Starting Arch Linux Config Deployment"
+echo "==> Updating system package database..."
+sudo pacman -Syu --noconfirm
 
-# Check if config folder exists in repository
-if [ ! -d "$CONFIG_SOURCE" ]; then
-    echo "Error: Directory $CONFIG_SOURCE does not exist!"
-    exit 1
+# 1. Essential Desktop Packages & Build Tools
+echo "==> Installing bare minimum desktop packages..."
+sudo pacman -S --needed --noconfirm \
+    quickshell \
+    hyprpolkitagent \
+    nautilus \
+    rofi-wayland \
+    dunst \
+    pavucontrol \
+    blueman \
+    nm-connection-editor \
+    hyprshot \
+    ddcutil \
+    xdg-desktop-portal-hyprland \
+    ttf-jetbrains-mono-nerd \
+    git \
+    fastfetch \
+    mpv \
+    base-devel
+
+# 2. Build & Install yay (AUR Helper)
+if ! command -v yay &> /dev/null; then
+    echo "==> Installing 'yay' AUR helper..."
+    git clone https://aur.archlinux.org/yay.git /tmp/yay
+    cd /tmp/yay
+    makepkg -si --noconfirm
+    cd ~
+    rm -rf /tmp/yay
 fi
 
-# Create target directory if it doesn't exist
-mkdir -p "$TARGET_DIR"
+# 3. Install waypaper via yay
+echo "==> Installing waypaper from AUR..."
+yay -S --needed --noconfirm waypaper
 
-# Backup existing configs to avoid overwriting active setups
-echo "==> Backing up existing configs to $BACKUP_DIR..."
-mkdir -p "$BACKUP_DIR"
+# 4. Clone Dotfiles Repository
+echo "==> Fetching dotfiles from GitHub..."
+rm -rf "$TEMP_DIR"
+git clone "$REPO_URL" "$TEMP_DIR"
 
-for folder in "$CONFIG_SOURCE"/*; do
-    folder_name=$(basename "$folder")
-    if [ -d "$TARGET_DIR/$folder_name" ]; then
-        echo "  - Backing up $folder_name"
-        mv "$TARGET_DIR/$folder_name" "$BACKUP_DIR/"
+# 5. Deploy Config Directories to ~/.config/
+echo "==> Syncing configurations..."
+mkdir -p "$HOME/.config"
+
+CONFIG_FOLDERS=("dunst" "fastfetch" "hypr" "kitty" "mpv" "quickshell" "rofi" "waybar")
+
+for folder in "${CONFIG_FOLDERS[@]}"; do
+    if [ -d "$TEMP_DIR/config/$folder" ]; then
+        echo " -> Deploying $folder..."
+        rm -rf "$HOME/.config/$folder"
+        cp -r "$TEMP_DIR/config/$folder" "$HOME/.config/"
     fi
 done
 
-# Copy new config folders
-echo "==> Copying dotfiles into $TARGET_DIR..."
-cp -r "$CONFIG_SOURCE"/* "$TARGET_DIR/"
+# Cleanup
+rm -rf "$TEMP_DIR"
 
-echo "==> Setup complete! Configs copied successfully."
+echo "==> Setup complete! Log out and start Hyprland."
