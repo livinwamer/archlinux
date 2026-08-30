@@ -41,3 +41,11 @@ default arch-linux.efi
 console-mode max
 editor no
 auto-firmware no
+
+#REFLECTOR
+sudo pacman -S reflector
+///
+sudo reflector --country BD,SG,IN --latest 20 --protocol https --sort rate --save /etc/pacman.d/mirrorlist
+///
+sudo nano /etc/pacman.conf
+ParallelDownloads = 10
