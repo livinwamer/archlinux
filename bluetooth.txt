@@ -1,3 +1,0 @@
-yay -S bluevein-bin
-sudo systemctl enable --now bluevein
-sudo systemctl status bluevein
