@@ -23,6 +23,7 @@ sudo pacman -S --needed --noconfirm \
     nm-connection-editor \
     hyprshot \
     ddcutil \
+    nwg-look \
     xdg-desktop-portal-hyprland \
     ttf-jetbrains-mono-nerd \
     git \
