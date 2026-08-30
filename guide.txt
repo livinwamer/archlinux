@@ -10,7 +10,10 @@ station wlan connect #WIFI NAME
 git clone -b main --depth=1 https://github.com/uiriansan/SilentSDDM && cd SilentSDDM && ./install.sh
 
 #NO_PASS_LOGIN
-sudo nano /etc/sddm.conf
+sudo mkdir -p /etc/sddm.conf.d
+///
+sudo nano /etc/sddm.conf.d/autologin.conf
+///
 [Autologin]
 User=livinwamer
 Session=hyprland
