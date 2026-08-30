@@ -14,6 +14,7 @@ echo "==> Installing bare minimum desktop packages..."
 sudo pacman -S --needed --noconfirm \
     quickshell \
     hyprpolkitagent \
+    gnome-disk-utility \
     nautilus \
     rofi-wayland \
     dunst \
@@ -27,6 +28,7 @@ sudo pacman -S --needed --noconfirm \
     git \
     fastfetch \
     mpv \
+    awww \
     base-devel
 
 # 2. Build & Install yay (AUR Helper)
