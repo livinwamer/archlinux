@@ -1,0 +1,36 @@
+#BLUETOOTH
+yay -S bluevein-bin
+sudo systemctl enable --now bluevein
+sudo systemctl status bluevein
+///
+MAC="41:42:2B:2D:5C:A4"
+///
+bluetoothctl << EOF
+power on
+agent on
+default-agent
+trust $MAC
+connect $MAC
+exit
+EOF
+///
+sudo systemctl enable --now bluetooth.service
+sudo cp /etc/bluetooth/main.conf /etc/bluetooth/main.conf.bak
+sudo sed -i 's/^[;#]\?AutoEnable=.*/AutoEnable=true/' /etc/bluetooth/main.conf
+sudo sed -i '/^\[General\]/a FastConnectable=true\nReconnectAttempts=7\nReconnectIntervals=1, 2, 4, 8, 16, 32, 64' /etc/bluetooth/main.conf
+///
+mkdir -p ~/.config/wireplumber/wireplumber.conf.d/
+///
+cat << 'EOF' > ~/.config/wireplumber/wireplumber.conf.d/50-bluetooth.conf
+monitor.bluez.properties = {
+    bluez5.enable-sbc-xq = true
+    bluez5.enable-msbc = true
+    bluez5.enable-hw-volume = true
+    bluez5.roles = [ a2dp_sink a2dp_source hfp_hf hfp_ag ]
+    bluez5.auto-connect = [ a2dp_sink hfp_hf ]
+}
+EOF
+///
+systemctl --user enable wireplumber.service
+sudo systemctl restart bluetooth
+systemctl --user restart wireplumber
