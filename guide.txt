@@ -110,3 +110,22 @@ EOF
 systemctl --user enable wireplumber.service
 sudo systemctl restart bluetooth
 systemctl --user restart wireplumber
+
+
+#REMOVE SHORTCUTS
+mkdir -p ~/.local/share/applications
+# Copy all target launcher files to your local applications directory
+cd /usr/share/applications && cp -f \
+  bssh.desktop bvnc.desktop avahi-discover.desktop \
+  lstopo.desktop qv4l2.desktop qvidcap.desktop \
+  htop.desktop uuctl.desktop uxterm.desktop \
+  vim.desktop gvim.desktop \
+  ~/.local/share/applications/ 2>/dev/null || true
+# Append NoDisplay=true to hide them from the app menu
+cd ~/.local/share/applications && for file in \
+  bssh.desktop bvnc.desktop avahi-discover.desktop \
+  lstopo.desktop qv4l2.desktop qvidcap.desktop \
+  htop.desktop uuctl.desktop uxterm.desktop \
+  vim.desktop gvim.desktop; do
+    [ -f "$file" ] && echo "NoDisplay=true" >> "$file"
+done
