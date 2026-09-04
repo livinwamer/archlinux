@@ -1,0 +1,72 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 27,
+
+    "modules-left": [
+        "custom/arch"
+    ],
+    "modules-center": [],
+    "modules-right": [
+        "group/drawer",
+        "pulseaudio",
+        "bluetooth",
+        "clock"
+    ],
+
+    "custom/arch": {
+        "format": "",
+        "on-click": "rofi -show drun",
+        "tooltip": false
+    },
+
+    "group/drawer": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 0,
+            "children-class": "tray-child",
+            "transition-left-to-right": true
+        },
+        "modules": [
+            "custom/drawer-icon",
+            "tray"
+        ]
+    },
+
+    "custom/drawer-icon": {
+        "format": "",
+        "tooltip": false
+    },
+
+    "tray": {
+        "icon-size": 13, // Reverted to 13px
+        "spacing": 8
+    },
+
+    "pulseaudio": {
+        "format": "{icon}",
+        "format-muted": "",
+        "format-icons": {
+            "low": "",
+            "default": ["", ""]
+        },
+        "on-click": "pavucontrol",
+        "on-click-right": "pkill pavucontrol",
+        "tooltip": false
+    },
+
+    "bluetooth": {
+        "format": "",
+        "format-disabled": "",
+        "format-connected": "",
+        "on-click": "blueman-manager",
+        "on-click-right": "pkill blueman-manager",
+        "tooltip": false
+    },
+
+    "clock": {
+        "format": "{:%H:%M %p}",
+        "format-alt": "{:%a, %b %d}",
+        "tooltip": false
+    }
+}
