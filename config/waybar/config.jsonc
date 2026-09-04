@@ -69,8 +69,7 @@
         "format": "{icon}",
         "format-muted": "",
         "format-icons": {
-            "low": "",
-            "default": ["", ""]
+            "default": [""]
         },
         "on-click": "pavucontrol",
         "on-click-right": "pkill pavucontrol",
@@ -79,7 +78,7 @@
 
     "bluetooth": {
         "format": "",
-        "format-disabled": "",
+        "format-disabled": "",
         "format-connected": "",
         "on-click": "blueman-manager",
         "on-click-right": "pkill blueman-manager",
