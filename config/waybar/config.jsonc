@@ -3,13 +3,12 @@
     "position": "top",
     "height": 27,
 
-    "modules-left": [
-        "custom/arch",
-        "cpu",
-        "custom/gpu",
-        "memory"
+    "modules-left": ["custom/arch"],
+    "modules-center": [
+    "cpu",
+    "custom/gpu",
+    "memory"
     ],
-    "modules-center": [],
     "modules-right": [
         "group/drawer",
         "pulseaudio",
