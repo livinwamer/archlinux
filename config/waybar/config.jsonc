@@ -4,7 +4,10 @@
     "height": 27,
 
     "modules-left": [
-        "custom/arch"
+        "custom/arch",
+        "cpu",
+        "custom/gpu",
+        "memory"
     ],
     "modules-center": [],
     "modules-right": [
@@ -18,6 +21,25 @@
         "format": "",
         "on-click": "rofi -show drun",
         "tooltip": false
+    },
+
+    "cpu": {
+        "interval": 2,
+        "format": "CPU {usage}%",
+        "tooltip": true
+    },
+
+    "custom/gpu": {
+            "exec": "cat /sys/class/drm/card1/device/gpu_busy_percent 2>/dev/null || echo 0",
+            "format": "GPU {}%",
+            "interval": 2,
+            "tooltip": false
+    },
+
+    "memory": {
+        "interval": 2,
+        "format": "RAM {percentage}%",
+        "tooltip": true
     },
 
     "group/drawer": {
@@ -39,7 +61,7 @@
     },
 
     "tray": {
-        "icon-size": 13, // Reverted to 13px
+        "icon-size": 13,
         "spacing": 8
     },
 

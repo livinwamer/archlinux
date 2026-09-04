@@ -14,16 +14,19 @@ window#waybar {
     color: #ffffff;
 }
 
-/* Base module styling with icon sizes reverted to 13px */
+/* Base module styling */
 #custom-arch,
+#cpu,
+#custom-gpu,
+#memory,
 #custom-drawer-icon,
 #tray,
 #pulseaudio,
 #bluetooth {
     background-color: transparent;
     color: #ffffff;
-    font-size: 13px; /* Reverted to 13px */
-    padding: 0 5px;
+    font-size: 12px;
+    padding: 0 6px;
     margin: 0 2px;
     border: none;
     outline: none;
@@ -33,7 +36,7 @@ window#waybar {
 /* Arch Logo Accent */
 #custom-arch {
     color: #ffffff;
-    font-size: 13px; /* Reverted to 13px */
+    font-size: 13px;
     padding-left: 8px;
     padding-right: 10px;
     margin-left: 0;
@@ -41,7 +44,7 @@ window#waybar {
 
 /* Drawer Arrow Icon */
 #custom-drawer-icon {
-    font-size: 13px; /* Reverted to 13px */
+    font-size: 13px;
     color: #aaaaaa;
     padding: 0 4px;
     margin-right: 2px;
@@ -61,6 +64,9 @@ window#waybar {
 
 /* Completely remove hover effects across every module */
 #custom-arch:hover,
+#cpu:hover,
+#custom-gpu:hover,
+#memory:hover,
 #custom-drawer-icon:hover,
 #tray:hover,
 .tray-child:hover,
