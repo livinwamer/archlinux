@@ -114,10 +114,11 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user restart xdg-desktop-portal-hyprland xdg-desktop-portal")
     hl.exec_cmd("systemctl --user enable --now hyprpolkitagent.service")
 
-    hl.exec_cmd("waypaper --restore")
+    hl.exec_cmd("sh -c 'awww-daemon & sleep 0.5 && awww img /home/livinwamer/Pictures/sasuke.jpg'")
     hl.exec_cmd("dunst")
-    hl.exec_cmd("quickshell")
+    hl.exec_cmd("waybar")
     hl.exec_cmd("qbittorrent")
+
 end)
 
 -- ============================================================
@@ -129,7 +130,7 @@ hl.bind("SUPER + Return", hl.dsp.exec_cmd(terminal))
 hl.bind("SUPER + W", hl.dsp.exec_cmd("google-chrome-stable"))
 hl.bind("SUPER + E", hl.dsp.exec_cmd(fileManager))
 hl.bind("SUPER + R", hl.dsp.exec_cmd(menu))
-hl.bind("SUPER + T", hl.dsp.exec_cmd("pkill -x quickshell || quickshell"))
+hl.bind("SUPER + T", hl.dsp.exec_cmd("pkill -x waybar || waybar"))
 hl.bind("SUPER + Y", hl.dsp.exec_cmd("waypaper --random"))
 hl.bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd("resources"))
 hl.bind("SUPER + V", hl.dsp.exec_cmd("pavucontrol"))
