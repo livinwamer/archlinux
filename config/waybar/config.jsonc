@@ -3,11 +3,14 @@
     "position": "top",
     "height": 27,
 
-    "modules-left": ["custom/arch"],
+    "modules-left": [
+      "custom/arch",
+      "cpu",
+      "custom/gpu",
+      "memory"
+    ],
     "modules-center": [
-    "cpu",
-    "custom/gpu",
-    "memory"
+
     ],
     "modules-right": [
         "group/drawer",
@@ -24,20 +27,20 @@
 
     "cpu": {
         "interval": 2,
-        "format": "CPU {usage}%",
+        "format": "{usage}%",
         "tooltip": false
     },
 
     "custom/gpu": {
             "exec": "cat /sys/class/drm/card1/device/gpu_busy_percent 2>/dev/null || echo 0",
-            "format": "GPU {}%",
+            "format": "{}%",
             "interval": 2,
             "tooltip": false
     },
 
     "memory": {
         "interval": 2,
-        "format": "RAM {percentage}%",
+        "format": "{percentage}%",
         "tooltip": false
     },
 
