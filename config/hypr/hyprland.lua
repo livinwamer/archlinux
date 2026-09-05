@@ -117,7 +117,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("sh -c 'awww-daemon & sleep 0.5 && awww img /home/livinwamer/Pictures/sasuke.jpg'")
     hl.exec_cmd("dunst")
     hl.exec_cmd("waybar")
-    hl.exec_cmd("qbittorrent")
+    hl.exec_cmd("sleep 3 && qbittorrent")
 
 end)
 
