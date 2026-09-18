@@ -131,7 +131,7 @@ for file in "${FILES[@]}"; do
 done
 
 
-#KDE CONNECT FIX
+#KDE_CONNECT_FIX
 sudo pacman -S kdeconnect
 yay -S hypr-kdeconnect-fix
 mkdir -p ~/.config/xdg-desktop-portal
