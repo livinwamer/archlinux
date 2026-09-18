@@ -129,3 +129,18 @@ for file in "${FILES[@]}"; do
     echo "NoDisplay=true" >> ~/.local/share/applications/"$file"
   fi
 done
+
+
+#KDE CONNECT FIX
+sudo pacman -S kdeconnect
+yay -S hypr-kdeconnect-fix
+mkdir -p ~/.config/xdg-desktop-portal
+cat <<EOF > ~/.config/xdg-desktop-portal/portals.conf
+[preferred]
+default=hyprland;gtk
+org.freedesktop.impl.portal.RemoteDesktop=hypr-kdeconnect
+EOF
+///
+systemctl --user restart xdg-desktop-portal.service
+killall kdeconnectd && kdeconnectd &
+hypr-kdeconnect-portal --self-test-motion 120 0
