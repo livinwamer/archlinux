@@ -26,6 +26,8 @@ sudo pacman -S --needed --noconfirm \
     nwg-look \
     xdg-desktop-portal-hyprland \
     ttf-jetbrains-mono-nerd \
+    noto-fonts \
+    noto-fonts-emoji \
     git \
     fastfetch \
     mpv \
