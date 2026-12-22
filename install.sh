@@ -12,7 +12,7 @@ sudo pacman -Syu --noconfirm
 # 1. Essential Desktop Packages & Build Tools
 echo "==> Installing bare minimum desktop packages..."
 sudo pacman -S --needed --noconfirm \
-    quickshell \
+    waybar \
     hyprpolkitagent \
     gnome-disk-utility \
     nautilus \
