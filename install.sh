@@ -44,16 +44,12 @@ if ! command -v yay &> /dev/null; then
     rm -rf /tmp/yay
 fi
 
-# 3. Install waypaper via yay
-echo "==> Installing waypaper from AUR..."
-yay -S --needed --noconfirm waypaper
-
-# 4. Clone Dotfiles Repository
+# 3. Clone Dotfiles Repository
 echo "==> Fetching dotfiles from GitHub..."
 rm -rf "$TEMP_DIR"
 git clone "$REPO_URL" "$TEMP_DIR"
 
-# 5. Deploy Config Directories to ~/.config/
+# 4. Deploy Config Directories to ~/.config/
 echo "==> Syncing configurations..."
 mkdir -p "$HOME/.config"
 
