@@ -134,7 +134,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd(string.format("sh -c 'awww-daemon & until awww query >/dev/null 2>&1; do sleep 0.2; done; awww img %s'", WALLPAPER))
     hl.exec_cmd("dunst")
     hl.exec_cmd("waybar")
-    hl.exec_cmd("sh -c 'pgrep -x hypr-rdp >/dev/null || hypr-rdp'")
+    hl.exec_cmd("sh -c 'pgrep -x hypr-rdp >/dev/null || hypr-rdp &'")
 end)
 
 -- -----------------------------------------------------------------------------
