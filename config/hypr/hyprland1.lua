@@ -18,7 +18,7 @@ local APPS = {
     network  = "nm-connection-editor",
 }
 
-local WALLPAPER = "/home/livinwamer/Pictures/sasuke.jpg"
+local WALLPAPER      = "/home/livinwamer/Pictures/sasuke.jpg"
 local SCREENSHOT_DIR = "~/Pictures/Screenshots"
 
 -- -----------------------------------------------------------------------------
@@ -138,50 +138,17 @@ hl.on("hyprland.start", function()
 end)
 
 -- -----------------------------------------------------------------------------
--- 6. Window Rules
+-- 6. Gestures
 -- -----------------------------------------------------------------------------
-local FLOATING_UTILITIES = {
-    "pavucontrol",
-    "org.pulseaudio.pavucontrol",
-    "blueman-manager",
-    "Blueman-manager",
-    "nm-connection-editor",
-}
-
-for _, cls in ipairs(FLOATING_UTILITIES) do
-    hl.window_rule({
-        match  = { class = cls },
-        float  = true,
-        center = true,
-        size   = "800 600",
-    })
-end
-
--- Keep browsers and media players at full opacity
-for _, cls in ipairs({ "google-chrome", "mpv" }) do
-    hl.window_rule({
-        match   = { class = cls },
-        opacity = "1.0 1.0",
-    })
-end
-
--- Prevent idle/locking while watching fullscreen content
-hl.window_rule({
-    match        = { fullscreen = true },
-    idle_inhibit = "focus",
-})
-
--- Allow immediate tearing in games for lower input latency
-for _, cls in ipairs({ "^steam_app_.*$", "gamescope" }) do
-    hl.window_rule({
-        match     = { class = cls },
-        immediate = true,
-    })
-end
+hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+hl.gesture({ fingers = 3, direction = "pinchin",    action = "float" })
+hl.gesture({ fingers = 3, direction = "pinchout",   action = "float" })
 
 -- -----------------------------------------------------------------------------
--- 7. Helpers (Notifications & Audio)
+-- 7. Keybindings & Hardware Controls
 -- -----------------------------------------------------------------------------
+
+-- Helpers
 local function notify_cmd(tag, val, msg)
     local value_hint = val and ("-h int:value:" .. val) or ""
     return string.format(
@@ -197,10 +164,6 @@ local function volume_cmd(action)
     ))
 end
 
--- -----------------------------------------------------------------------------
--- 8. Keybindings
--- -----------------------------------------------------------------------------
-
 -- Applications & Bar
 hl.bind("SUPER + Return",        hl.dsp.exec_cmd(APPS.terminal))
 hl.bind("SUPER + W",             hl.dsp.exec_cmd(APPS.browser))
@@ -211,7 +174,6 @@ hl.bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd(APPS.monitor))
 hl.bind("SUPER + V",             hl.dsp.exec_cmd(APPS.audio))
 hl.bind("SUPER + B",             hl.dsp.exec_cmd(APPS.bt))
 hl.bind("SUPER + N",             hl.dsp.exec_cmd(APPS.network))
-hl.bind("SUPER + L",             hl.dsp.exec_cmd("hyprlock"))
 
 -- Window Management
 hl.bind("SUPER + Q",         hl.dsp.window.close())
@@ -221,7 +183,8 @@ hl.bind("ALT + Tab",         hl.dsp.window.cycle_next())
 hl.bind("SUPER + mouse:272", hl.dsp.window.drag())
 hl.bind("SUPER + mouse:273", hl.dsp.window.resize())
 
--- Session, Reload & Power
+-- Session, Lock, Reload & Power
+hl.bind("SUPER + L",                hl.dsp.exec_cmd("hyprlock"))
 hl.bind("SUPER + SHIFT + R",        hl.dsp.exec_cmd("sh -c 'hyprctl reload && notify-send -e -t 1500 Hyprland \"Config reloaded\"'"))
 hl.bind("SUPER + CTRL + SHIFT + P", hl.dsp.exec_cmd("systemctl poweroff"))
 hl.bind("SUPER + CTRL + SHIFT + O", hl.dsp.exec_cmd("systemctl reboot"))
@@ -275,10 +238,3 @@ hl.bind("ALT + grave", hl.dsp.exec_cmd([[sh -c '
     read -r name desc < <(pactl -f json list sinks | jq -r --arg c "$cur" "((map(.name) | index(\$c)) + 1) % length as \$i | .[\$i] | \"\(.name) \(.description)\"")
     [ -n "$name" ] && pactl set-default-sink "$name" && notify-send -e -t 2000 -r 9999 "Audio Output" "$desc"
 ']]))
-
--- -----------------------------------------------------------------------------
--- 9. Gestures
--- -----------------------------------------------------------------------------
-hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
-hl.gesture({ fingers = 3, direction = "pinchin",    action = "float" })
-hl.gesture({ fingers = 3, direction = "pinchout",   action = "float" })
