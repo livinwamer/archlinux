@@ -113,12 +113,13 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
     hl.exec_cmd("systemctl --user restart xdg-desktop-portal-hyprland xdg-desktop-portal")
     hl.exec_cmd("systemctl --user enable --now hyprpolkitagent.service")
+    hl.exec_cmd("/home/livinwamer/.local/bin/start-hypr-rdp.sh &")
 
     hl.exec_cmd("sh -c 'awww-daemon & sleep 5 && awww img /home/livinwamer/Pictures/sasuke.jpg'")
     hl.exec_cmd("dunst")
     hl.exec_cmd("waybar")
-    hl.exec_cmd("sleep 3 && qbittorrent")
-    hl.exec_cmd("kdeconnect-indicator")
+    hl.exec_cmd("hypr-rdp")
+
 
 end)
 
