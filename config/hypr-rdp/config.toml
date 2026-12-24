@@ -1,0 +1,14 @@
+bind = "100.105.13.6:3389"
+username = "livinwamer"
+password = "1966"
+resolution = "1920x1080"
+fps = 60
+
+audio_mode = "redirect"
+file_transfer_mode = "both"
+output = "HDMI-A-1"
+
+bitrate = 10000000         # 10 Mbps (use 5000000 for 5 Mbps)
+quality = 23
+rate_control = "vbr"
+capture_mode = "ext"
