@@ -113,12 +113,10 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
     hl.exec_cmd("systemctl --user restart xdg-desktop-portal-hyprland xdg-desktop-portal")
     hl.exec_cmd("systemctl --user enable --now hyprpolkitagent.service")
-    hl.exec_cmd("/home/livinwamer/.local/bin/start-hypr-rdp.sh &")
-
+    hl.exec_cmd("/home/livinwamer/.local/bin/start-hypr-rdp.sh")
     hl.exec_cmd("sh -c 'awww-daemon & sleep 5 && awww img /home/livinwamer/Pictures/sasuke.jpg'")
     hl.exec_cmd("dunst")
     hl.exec_cmd("waybar")
-    hl.exec_cmd("hypr-rdp")
 
 
 end)
@@ -146,7 +144,6 @@ hl.bind("SUPER + F", hl.dsp.window.fullscreen())
 hl.bind("ALT + Tab", hl.dsp.window.cycle_next())
 
 -- System & Session Controls
-hl.bind("SUPER + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch exit"))
 hl.bind("CTRL + SHIFT + P", hl.dsp.exec_cmd("systemctl poweroff"))
 hl.bind("CTRL + SHIFT + O", hl.dsp.exec_cmd("systemctl reboot"))
 hl.bind("CTRL + SHIFT + L", hl.dsp.exit())
@@ -253,16 +250,3 @@ hl.bind("SUPER + A", hl.dsp.exec_cmd('hyprshot -m region --clipboard-only -s'))
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 hl.gesture({ fingers = 3, direction = "pinchin", action = "float" })
 hl.gesture({ fingers = 3, direction = "pinchout", action = "float" })
-
-
--- ============================================================
--- UTILITY WINDOW RULES
--- ============================================================
-
--- Audio Control (Pavucontrol)
-hl.window_rule({ match = { class = "pavucontrol" }, float = true, center = true, size = "800 600" })
-hl.window_rule({ match = { class = "org.pulseaudio.pavucontrol" }, float = true, center = true, size = "800 600" })
-
--- Bluetooth Manager (Blueman)
-hl.window_rule({ match = { class = "blueman-manager" }, float = true, center = true, size = "800 600" })
-hl.window_rule({ match = { class = "Blueman-manager" }, float = true, center = true, size = "800 600" })
