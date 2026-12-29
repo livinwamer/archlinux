@@ -49,10 +49,10 @@ hl.config({
         rounding = 0,
         shadow = { enabled = true },
         active_opacity = 1.0,
-        inactive_opacity = 0.95,
+        inactive_opacity = 1.0,
 
         blur = {
-            enabled = true,
+            enabled = false,
             size = 1,
             passes = 3,
             new_optimizations = true,
